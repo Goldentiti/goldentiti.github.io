@@ -370,11 +370,11 @@ Object.keys(CARDS).forEach(function(n){var c=CARDS[n],m=/^(?:Depuis )?(\d{4})/.e
 var SITE="https://goldentiti.github.io/",FLOU0={2:10,3:8,4:6},ZOOM0={2:2.8,3:3.1,4:3.4},RAR=["Classique","Rare","Légende"],RARC=["#B4B9C6","#29C7F5","#FFB020"],BONUS=[10,20,30,40,50,75,100];
 var MULT={2:1,3:1.5,4:2},MODE_N={2:"Facile",3:"Moyen",4:"Expert"},LADDER={2:[1,0],3:[1,0.4,0],4:[1,0.5,0.2,0]};
 var FLOU={2:2,3:3,4:4},ZOOM={2:1.6,3:2.1,4:2.7},MAX_SHIELDS=3;
-var PER_GAME=8,TANK=10,REGEN=6*60*1000,LEVEL_XP=3000,QCM_TIME=20,PHOTO_TIME=14;
+var PER_GAME=8,TANK=10,REGEN=2*60*1000,LEVEL_XP=3000,QCM_TIME=20,PHOTO_TIME=14;
 var PACES=[[1200,"Rapide"],[2000,"Normal"],[3500,"Tranquille"],[0,"Manuel"]];
 var WORDS={
- th:{col:"#FFB020",fuel:"Essence",unit:function(n){return n+" / "+TANK;},e1:"PANNE",e2:"SÈCHE",why:"Trop d'erreurs, le réservoir est vide. Refais le plein pour finir ta partie.",half:"DEMI-PLEIN GRATUIT",full:"Plein complet",wait:"Demi-plein dans ",regen:"Le plein se refait tout seul : 1 cran toutes les 6 minutes.",name:"Thermique",inf:"Illimité, sans pub"},
- el:{col:"#29C7F5",fuel:"Batterie",unit:function(n){return (n*10)+" %";},e1:"BATTERIE",e2:"À PLAT",why:"Trop d'erreurs, la batterie est vide. Recharge pour finir ta partie.",half:"CHARGE RAPIDE GRATUITE",full:"Charge complète",wait:"50 % dans ",regen:"La batterie se recharge toute seule : 10 % toutes les 6 minutes.",name:"Électrique",inf:"Illimité, sans pub"}};
+ th:{col:"#FFB020",fuel:"Essence",unit:function(n){return n+" / "+TANK;},e1:"PANNE",e2:"SÈCHE",why:"Trop d'erreurs, le réservoir est vide. Refais le plein pour finir ta partie.",half:"DEMI-PLEIN GRATUIT",full:"Plein complet",wait:"Demi-plein dans ",regen:"Le plein se refait tout seul : 1 cran toutes les 2 minutes.",name:"Thermique",inf:"Illimité, sans pub"},
+ el:{col:"#29C7F5",fuel:"Batterie",unit:function(n){return (n*10)+" %";},e1:"BATTERIE",e2:"À PLAT",why:"Trop d'erreurs, la batterie est vide. Recharge pour finir ta partie.",half:"CHARGE RAPIDE GRATUITE",full:"Charge complète",wait:"50 % dans ",regen:"La batterie se recharge toute seule : 10 % toutes les 2 minutes.",name:"Électrique",inf:"Illimité, sans pub"}};
 
 /* ---------- État ---------- */
 var S={v:2,name:"",moto:"",tuto:false,credits:0,xp:0,mode:3,pace:2000,snd:true,vib:true,fuel:TANK,fuelT:0,cards:[],scores:[],streak:0,bDay:"",refDay:"",refN:0,cq:0,fb:{uid:"",rt:"",code:"",g:"",nk:"",sv:"",dev:""},defis:{},wk:{id:"",p:0},tab:"all",day:"",dayGames:0,dayBonus:"",games:0,seen:{},seenCars:{},reports:[],props:[],anec:0,adAt:0,ads:0,noG:0,gAsk:0};
@@ -484,7 +484,7 @@ function tuto(z){
   stop();var w=W(),el=S.moto==="el";
   function item(c,ti,tx){return '<div class="box" style="border-left:4px solid '+c+'"><p class="rc" style="font-size:20px;letter-spacing:0;color:'+c+'">'+ti+'</p><p style="font-size:14px;line-height:1.45;margin-top:2px">'+tx+'</p></div>';}
   show('<div style="margin-top:12px"><p class="mut" style="font-size:12px;letter-spacing:2px">AVANT DE DÉMARRER</p><h1 class="rc" style="font-size:38px">LES RÈGLES EN <span class="lime">20 SECONDES</span></h1></div>'+
-  item(w.col,w.fuel,"Tu restes sur la question tant que tu n'as pas trouvé. Chaque erreur coûte "+(el?"10 % de batterie":"un cran d'essence")+". À zéro, c'est la panne : une pub, des crédits ou un peu de patience pour repartir.")+
+  item(w.col,w.fuel,"Tu restes sur la question tant que tu n'as pas trouvé. La première erreur sur une question coûte "+(el?"10 % de batterie":"un cran d'essence")+", les suivantes rien. À zéro, c'est la panne : une pub, des crédits ou un peu de patience pour repartir.")+
   item("#C8F53C","Points et crédits","Réponds vite et du premier coup pour marquer plus. 10 points donnent 1 crédit, à dépenser en jokers.")+
   item("#FF5C4D","Photos mystère","Floue ou zoomée sur un détail, l'image se précise avec le temps sans jamais se dévoiler entièrement. Plus tu réponds tôt, plus ça rapporte.")+
   '<div class="spacer"></div><button class="go" data-act="tuto-ok" data-z="'+esc(z)+'"><b class="rc">J\'AI COMPRIS</b></button>');
@@ -536,7 +536,7 @@ function renderQ(){
   show(h);
   if(it.shake){it.shake=null;var fu=$("fuel");if(fu&&!it.noHit)fu.classList.add("hit");it.noHit=false;}
   if(it.done){afterQ(it,true);return;}
-  var fb0=$("fb");if(fb0){fb0.style.color="#B4B9C6";fb0.style.fontWeight="400";fb0.style.fontSize="12px";fb0.textContent=it.lad.map(function(x,i){return x?(i+1)+(i?"e":"er")+" coup "+Math.round(x*100)+" %":"ensuite 0";}).join(" · ").replace(" coup","").replace(" · ensuite 0","")+" · erreur = −"+(S.moto==="el"?"10 %":"1 cran");}
+  var fb0=$("fb");if(fb0){fb0.style.color="#B4B9C6";fb0.style.fontWeight="400";fb0.style.fontSize="12px";fb0.textContent=it.lad.map(function(x,i){return x?(i+1)+(i?"e":"er")+" coup "+Math.round(x*100)+" %":"ensuite 0";}).join(" · ").replace(" coup","").replace(" · ensuite 0","")+" · 1re erreur = −"+(S.moto==="el"?"10 %":"1 cran");}
   paintTimer(it);
   setTimeout(function(){var e=$("ph");if(e)e.style.transition="";},80);
   timer=setInterval(function(){if(it.left>0)it.left--;paintTimer(it);},1000);
@@ -562,7 +562,7 @@ function answer(i){
   it.tries++;it.out.push(pick);beep(false);
   var saved=!!it.shield;
   if(saved){it.shield=false;}
-  else{if(S.fuel>=TANK)S.fuelT=Date.now();S.fuel=Math.max(0,S.fuel-1);}
+  else if(it.tries===1){if(S.fuel>=TANK)S.fuelT=Date.now();S.fuel=Math.max(0,S.fuel-1);}
   save();
   if(S.fuel<=0){stop();return panne();}
   if(it.tries>=it.list.length-1||!it.lad[Math.min(it.tries,it.lad.length-1)]){it.done=true;it.pts=0;it.first=false;afterQ(it);return;}
@@ -609,7 +609,7 @@ function panne(){
 function toast(m){try{var d=document.createElement("div");d.className="toast";d.setAttribute("role","status");d.textContent=m;document.body.appendChild(d);setTimeout(function(){d.remove();},2800);}catch(e){}}
 function adBack(){if(G){if(S.fuel<=0)return panne();var it=G.items[G.i],k=it.left;renderQ();it.left=k;}else home();}
 function pub(label,cb,inter){
-  stop();var n=3;S.ads=(S.ads||0)+1;save();
+  stop();var n=3;S.ads=(S.ads||0)+1;S.adG=S.games;save();
   if(window.PPNative){
     show('<div class="spacer"></div><div class="box" style="text-align:center;padding:28px 16px"><h1 class="rc" style="font-size:30px;margin:8px 0">CHARGEMENT DE LA PUB</h1><p class="mut">'+esc(label)+'</p></div><div class="spacer"></div>');
     var done=false;window.__adDone=function(r){if(done)return;done=true;if(inter||r==="ok"||r==="none"){cb();if(!inter&&r==="none")toast("Pas de pub disponible : c'est offert !");}else adBack();};
@@ -694,7 +694,7 @@ function cardView(k){
   function cell(l,v,col){return '<div class="box"><p class="mut" style="font-size:12px">'+l+'</p><p class="rc" style="font-size:20px;letter-spacing:0'+(col?";color:"+col:"")+'">'+esc(v)+'</p></div>';}
   show('<div class="row sb"><button class="ghost" data-act="'+(G&&G.end?(G.end.daily?"home":"bilan"):"garage")+'">← '+(G&&G.end?"Retour":"Garage")+'</button><span class="mut">'+(PAYS[car.c]||"")+'</span></div><div class="photo" style="height:min(44vh,300px)"><img alt="'+esc(k)+'" src="'+p.s+'"><span style="left:10px;top:10px;background:'+RARC[c.r]+';color:#0B0C10;font-weight:700">'+RAR[c.r]+'</span></div>'+
   '<div><h1 class="rc" style="font-size:32px">'+esc(k)+'</h1>'+(c.t?'<p class="mut">'+esc(c.t)+'</p>':'')+'</div><div class="grid2">'+(c.y?cell(/\d{4}\s*–/.test(c.y)?"Production":"Lancement",c.y):"")+cell("Pays",PAYS[car.c]||"—")+(c.n?cell("Exemplaires",c.n,"#FFB020"):"")+'</div>'+(c.w?'<p class="mut" style="font-size:12px">Chiffres : Wikipédia</p>':'')+
-  '<p class="mut" style="font-size:12px">Photo : '+esc(p.a||"voir la page")+' · '+esc(p.l)+' · Wikimedia Commons</p><button class="ghost" data-act="share-card" data-k="'+esc(k)+'" style="border-color:#C8F53C;color:#C8F53C">Partager cette carte</button><p class="fb" id="fb" role="status"></p>');
+  '<p class="mut" style="font-size:12px">Photo : '+esc(p.a||"voir la page")+' · '+esc(p.l)+' · Wikimedia Commons</p><p class="fb" id="fb" role="status"></p>');
 }
 
 /* ---------- Classement, proposer, profil ---------- */
@@ -1136,7 +1136,7 @@ var ACT={
     if(m==="conflict"){NET.conflict=null;home();cloudSave(true);return;}
     var from=NET.found&&NET.found.from;NET.found=null;try{window.PPNative.googleSignOut();}catch(e){}if(from==="profil")profil();else home();},
   mode:function(el){S.mode=+el.getAttribute("data-k");save();home();},
-  start:function(el){var z=el.getAttribute("data-z");if(!S.tuto)return tuto(z);if(S.games>=3&&S.games%3===0&&S.adAt!==S.games){S.adAt=S.games;save();pub("Pub plein écran : une partie sur trois, jamais pendant les questions.",function(){start(z);},true);return;}start(z);},
+  start:function(el){var z=el.getAttribute("data-z");if(!S.tuto)return tuto(z);if(S.games>=3&&S.games-(S.adG||0)>=3){pub("Pub plein écran : au plus une partie sur trois, jamais pendant les questions.",function(){start(z);},true);return;}start(z);},
   "tuto-ok":function(el){S.tuto=true;save();start(el.getAttribute("data-z"));},
   quit:function(){pause();if($("qs"))return;app.insertAdjacentHTML("beforeend",'<div class="sheet" id="qs" role="alertdialog" aria-label="Quitter la partie ?"><p class="rc" style="font-size:24px">QUITTER LA PARTIE ?</p><p class="mut">Tes points de cette partie seront perdus. Les crédits déjà gagnés restent acquis.</p><div class="grid2"><button class="ghost" data-act="quit-yes" style="border-color:#F0766B;color:#F0766B">Quitter</button><button class="ghost" data-act="quit-no" id="qn" style="border-color:#C8F53C;color:#C8F53C">Continuer</button></div></div>');var b=$("qn");if(b&&b.focus)b.focus();},
   "quit-yes":function(){if(G&&G.defi){defiSubmit();if(G.modeBack){S.mode=G.modeBack;save();}}home();},
@@ -1183,7 +1183,7 @@ function intro(){var el=$("intro");if(!el)return;var seen=0;try{seen=sessionStor
   var calm=window.matchMedia&&window.matchMedia("(prefers-reduced-motion:reduce)").matches;
   if(!calm){setTimeout(function(){tone(1400,900,0.05,"square",0.025);},600);setTimeout(function(){tone(1500,1000,0.05,"square",0.025);},1000);setTimeout(function(){tone(180,620,0.55,"triangle",0.05);},1090);}
   setTimeout(end,calm?1400:4000);}
-var BUILD="37";
+var BUILD="38";
 load();contentBoot();rpLoad();home();intro();setTimeout(contentSync,1500);setTimeout(cloudCheck,2500);
 try{if(window.PPNative&&PPNative.booted&&$("app")&&$("app").innerHTML.length>50)PPNative.booted();}catch(e){}
 document.addEventListener("visibilitychange",function(){if(document.hidden)cloudSave(false);else if(!G&&Date.now()-(NET.ckAt||0)>600000){NET.ckAt=Date.now();cloudCheck();}});
