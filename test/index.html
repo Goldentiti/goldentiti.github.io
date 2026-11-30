@@ -82,6 +82,9 @@ h1:focus{outline:none}
 .tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:#14161D;border:1px solid #343846;border-radius:12px;padding:4px}
 .tabs button{min-height:44px;text-align:center;justify-content:center;border:none;border-radius:9px;background:none;color:#B4B9C6;font-weight:600;font-size:14px;padding:0 4px}
 .tabs button[aria-pressed="true"]{background:#C8F53C;color:#0B0C10;font-weight:700}
+.pers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pers button{min-height:44px;text-align:center;justify-content:center;border:1px solid #343846;border-radius:12px;background:#14161D;color:#B4B9C6;font-weight:600;font-size:14px;padding:0 4px}
+.pers button[aria-pressed="true"]{border:2px solid #C8F53C;background:#1D2414;color:#C8F53C;font-weight:700}
 .lb{display:flex;align-items:center;gap:10px;padding:0 12px;min-height:46px;border-bottom:1px solid #262A36}
 .lb>b:first-child{width:34px;font-size:22px}.lb>span{flex:1;font-size:14px;font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lb>small{font-size:12px;color:#B4B9C6}.lb .sc{width:62px;text-align:right;font-size:20px}
 .lb.me{background:#1D2414;border-left:4px solid #C8F53C}.lb.me>span{color:#C8F53C;font-weight:700}
@@ -625,7 +628,7 @@ function pub(label,cb,inter){
 function finish(){
   stop();var n=G.items.length,before=level(),pBefore=(S.xp%LEVEL_XP)/LEVEL_XP,gain=G.cr||0,today=dkey(new Date()),bonus=0,card=null;
   S.xp+=G.pts;S.games++;
-  if(!S.wk||S.wk.id!==weekId())S.wk={id:weekId(),p:0};S.wk.p+=G.pts;
+  wkRoll();S.wk.p+=G.pts;
   if(S.day!==today){S.day=today;S.dayGames=0;}
   S.dayGames++;if(S.dayGames>=3&&S.dayBonus!==today){S.dayBonus=today;S.credits+=50;bonus=50;}
   var up=level()>before;
@@ -766,7 +769,10 @@ function fv(v){if(typeof v==="number")return{integerValue:String(Math.round(v))}
 function fenc(o){var f={};for(var k in o)f[k]=fv(o[k]);return{fields:f};}
 function fdv(v){if(!v)return null;if(v.integerValue!==undefined)return +v.integerValue;if(v.stringValue!==undefined)return v.stringValue;if(v.arrayValue)return(v.arrayValue.values||[]).map(fdv);if(v.timestampValue)return v.timestampValue;if(v.doubleValue!==undefined)return +v.doubleValue;return null;}
 function fdec(d){var o={id:(d.name||"").split("/").pop()};for(var k in(d.fields||{}))o[k]=fdv(d.fields[k]);return o;}
-function weekId(){var d=new Date(),a=new Date(d.getFullYear(),d.getMonth(),d.getDate()-((d.getDay()+6)%7));return dkey(a);}
+function parisNow(){try{var p=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Paris",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date()),o={};p.forEach(function(x){o[x.type]=+x.value;});if(o.year)return new Date(o.year,o.month-1,o.day,o.hour%24,o.minute);}catch(e){}return new Date();}
+function weekId(off){var d=parisNow(),a=new Date(d.getFullYear(),d.getMonth(),d.getDate()-((d.getDay()+6)%7)+7*(off||0));return dkey(a);}
+function weekLeft(){var d=parisNow(),n=new Date(d.getFullYear(),d.getMonth(),d.getDate()-((d.getDay()+6)%7)+7),ms=Math.max(0,n-d),j=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);return j>0?j+" j "+h+" h":(h>0?h+" h "+m+" min":m+" min");}
+function wkRoll(){var cur=weekId();if(S.wk&&S.wk.id!==cur){S.pwk=S.wk.id===weekId(-1)?S.wk:null;S.wk=null;}if(S.pwk&&S.pwk.id!==weekId(-1))S.pwk=null;if(!S.wk)S.wk={id:cur,p:0};}
 var BAD=/(connard|conn?asse|salop|encul|pute|nique|pd\b|fdp|ntm|batard|bâtard|bite|couill|merde|nazi|hitler|fuck|shit|bitch|nigg)/i;
 function cleanName(n){n=String(n||"").replace(/\s+/g," ").trim().slice(0,16);return !n||BAD.test(n)?"Joueur":n;}
 /* ---------- Pseudo unique ---------- */
@@ -905,11 +911,13 @@ function cloudCheck(){   // au lancement : un autre téléphone a-t-il sauvegard
 }
 function myCode(){if(!S.fb.code){var a=(S.name.toUpperCase().replace(/[^A-Z]/g,"")+"XXXX").slice(0,4),al="23456789ABCDEFGHJKLMNPQRSTUVWXYZ",r="";for(var i=0;i<4;i++)r+=al[Math.floor(Math.random()*al.length)];S.fb.code=a+"-"+r;save();}return S.fb.code;}
 function myBest(){return S.scores.length?S.scores[0].p:0;}
-function myRow(){return{id:S.fb.uid,name:cleanName(S.name),best:myBest(),lvl:level()};}
+function myRow(){wkRoll();return{id:S.fb.uid,name:cleanName(S.name),best:myBest(),lvl:level(),total:S.xp,week:S.wk.p,weekId:S.wk.id};}
+function lbVal(p,per){return per==="tot"?(p.total||0):(per==="wk"?(p.weekId===weekId()?(p.week||0):0):(p.best||0));}
 function syncMe(){
   if(!online()||!S.name)return Promise.resolve(false);
-  var wk=S.wk&&S.wk.id===weekId()?S.wk.p:0;
-  return fbTok().then(function(tok){if(S.fb.nk===nameKey(S.name))return tok;return nameClaim(S.name).then(function(r){if(r==="taken"){S.fb.clash=1;save();}return tok;});}).then(function(tok){return jpost(fbDoc("/players/"+S.fb.uid),fenc({name:cleanName(S.name),best:Math.min(4000,myBest()),total:S.xp,week:wk,weekId:weekId(),lvl:level(),cards:S.cards.length,code:myCode(),t:new Date()}),tok,"PATCH");}).then(function(){NET.err="";return true;},function(e){NET.err=String(e.message||e);return false;});
+  wkRoll();var wk=S.wk.p;
+  function put(tok,full){var o={name:cleanName(S.name),best:Math.min(4000,myBest()),total:S.xp,week:wk,weekId:weekId(),lvl:level(),cards:S.cards.length,code:myCode(),t:new Date()};if(full){o.pw=S.pwk?S.pwk.p:0;o.pwId=S.pwk?S.pwk.id:"";}return jpost(fbDoc("/players/"+S.fb.uid),fenc(o),tok,"PATCH");}
+  return fbTok().then(function(tok){if(S.fb.nk===nameKey(S.name))return tok;return nameClaim(S.name).then(function(r){if(r==="taken"){S.fb.clash=1;save();}return tok;});}).then(function(tok){if(NET.oldRules)return put(tok,false);return put(tok,true).catch(function(e){if(e&&e.status===403){NET.oldRules=true;return put(tok,false);}throw e;});}).then(function(){NET.err="";return true;},function(e){NET.err=String(e.message||e);return false;});
 }
 function fbQuery(tok,q){return jpost(fbDoc(":runQuery"),{structuredQuery:q},tok).then(function(a){return(a||[]).filter(function(x){return x.document;}).map(function(x){return fdec(x.document);});});}
 function loadTop(force){
@@ -918,6 +926,34 @@ function loadTop(force){
     return Promise.all([fbQuery(tok,{from:[{collectionId:"players"}],orderBy:[{field:{fieldPath:"best"},direction:"DESCENDING"}],limit:50}),
       jpost(fbDoc(":runAggregationQuery"),{structuredAggregationQuery:{structuredQuery:{from:[{collectionId:"players"}],where:{fieldFilter:{field:{fieldPath:"best"},op:"GREATER_THAN",value:{integerValue:String(myBest())}}}},aggregations:[{alias:"n",count:{}}]}},tok)]);
   }).then(function(r){var n=0;try{n=+r[1][0].result.aggregateFields.n.integerValue;}catch(e){}NET.top=r[0];NET.rank=n+1;NET.topT=Date.now();return NET.top;});
+}
+function loadPer(per,force){
+  if(per==="rec")return loadTop(force);
+  NET.tops=NET.tops||{};var c=NET.tops[per];if(!force&&c&&Date.now()-c.t<120000)return Promise.resolve(c.l);
+  return fbTok().then(function(tok){
+    if(per==="tot")return Promise.all([fbQuery(tok,{from:[{collectionId:"players"}],orderBy:[{field:{fieldPath:"total"},direction:"DESCENDING"}],limit:50}),
+      jpost(fbDoc(":runAggregationQuery"),{structuredAggregationQuery:{structuredQuery:{from:[{collectionId:"players"}],where:{fieldFilter:{field:{fieldPath:"total"},op:"GREATER_THAN",value:{integerValue:String(S.xp)}}}},aggregations:[{alias:"n",count:{}}]}},tok)]).then(function(r){var n=0;try{n=+r[1][0].result.aggregateFields.n.integerValue;}catch(e){}return{l:r[0],rank:n+1};});
+    return fbQuery(tok,{from:[{collectionId:"players"}],where:{fieldFilter:{field:{fieldPath:"weekId"},op:"EQUAL",value:{stringValue:weekId()}}},limit:300}).then(function(l){
+      l=l.filter(function(p){return(p.week||0)>0;}).sort(function(a,b){return(b.week||0)-(a.week||0);});var mine=S.wk?S.wk.p:0;
+      return{l:l.slice(0,50),rank:mine>0?l.filter(function(p){return p.id!==S.fb.uid&&(p.week||0)>mine;}).length+1:0};});
+  }).then(function(r){NET.tops[per]={l:r.l,rank:r.rank,t:Date.now()};return r.l;});
+}
+/* Podium de la semaine écoulée : une carte rare pour les trois premiers, attribuée au premier lancement de la semaine suivante */
+function weekPrize(){
+  if(!online()||!S.fb.uid||!S.name||G)return;wkRoll();var last=weekId(-1);if(S.wkPrize===last)return;
+  var mine=S.pwk&&S.pwk.id===last?S.pwk.p:0;if(!mine){S.wkPrize=last;save();return;}
+  syncMe().then(function(){if(NET.oldRules)return null;return fbTok().then(function(tok){
+    function q(f){return fbQuery(tok,{from:[{collectionId:"players"}],where:{fieldFilter:{field:{fieldPath:f},op:"EQUAL",value:{stringValue:last}}},limit:300});}
+    return Promise.all([q("pwId"),q("weekId")]);});}).then(function(r){
+    if(!r||G||S.wkPrize===last)return;var pts={};r[0].forEach(function(p){pts[p.id]=p.pw||0;});r[1].forEach(function(p){pts[p.id]=Math.max(pts[p.id]||0,p.week||0);});
+    var rank=1;Object.keys(pts).forEach(function(id){if(id!==S.fb.uid&&pts[id]>mine)rank++;});
+    S.wkPrize=last;
+    if(rank>3){save();toast("Semaine terminée : tu finis "+rank+"e du classement.");return;}
+    var free=Object.keys(CARDS).filter(function(k){return S.cards.indexOf(k)<0;}),rare=free.filter(function(k){return CARDS[k].r===1;}),pool=rare.length?rare:free;
+    if(!pool.length){S.credits+=300;save();toast("Podium de la semaine ("+rank+(rank===1?"er":"e")+") : +300 crédits !");return;}
+    var k=pool[Math.floor(Math.random()*pool.length)];S.cards.push(k);save();SAVE_DIRTY=true;toast("Podium de la semaine ("+rank+(rank===1?"er":"e")+") : tu gagnes la carte « "+k+" » !");
+    if($("app")&&!G)home();
+  }).catch(function(){});
 }
 function loadFriends(force){
   if(!force&&NET.friends&&Date.now()-NET.frT<120000)return Promise.resolve(NET.friends);
@@ -1023,9 +1059,10 @@ function defiList(){
   return h+'</div>';
 }
 window.__link=function(kind,code){try{if(!S.name||!S.moto)return;if(kind==="d")defiView(code);else if(kind==="a"){S.tab="fr";board("fr");addFriend(code).then(function(o){board("fr");toast(cleanName(o.name)+" est maintenant dans tes copains.");},function(e){toast(/code|joueur/i.test(e.message)?e.message:"Connexion impossible pour le moment.");});}}catch(e){}};
-function lbRow(i,p,me){var c=["#FFB020","#D5D9E2","#E0A070"][i-1]||"#B4B9C6";return '<div class="lb'+(me?" me":"")+'"><b class="rc" style="color:'+(me?"#C8F53C":c)+'">'+i+'</b><span>'+esc(cleanName(p.name))+(me?" · toi":"")+'</span><small>Niv. '+(p.lvl||1)+'</small><b class="rc sc">'+fr(p.best||0)+'</b></div>';}
+function lbRow(i,p,me,v){var c=["#FFB020","#D5D9E2","#E0A070"][i-1]||"#B4B9C6";return '<div class="lb'+(me?" me":"")+'"><b class="rc" style="color:'+(me?"#C8F53C":c)+'">'+i+'</b><span>'+esc(cleanName(p.name))+(me?" · toi":"")+'</span><small>Niv. '+(p.lvl||1)+'</small><b class="rc sc">'+(v===undefined?fr(p.best||0):(v===null?"—":fr(v)))+'</b></div>';}
+var LBT={wk:"Points gagnés depuis lundi",tot:"Tous les points depuis l'inscription",rec:"Classé sur la meilleure partie"};
 function board(tab){
-  stop();if(tab)S.tab=tab;var t=S.tab==="fr"?"fr":"all",h='<h1 class="rc" style="font-size:34px">CLASSE<span class="lime">MENT</span></h1>';
+  stop();if(tab)S.tab=tab;var per=S.per==="tot"||S.per==="rec"?S.per:"wk",t=S.tab==="fr"?"fr":"all",h='<h1 class="rc" style="font-size:34px">CLASSE<span class="lime">MENT</span></h1>';
   if(!online()){
     h+='<p class="mut">Tes meilleures parties sur ce téléphone. Le classement entre joueurs arrive bientôt.</p>';
     if(!S.scores.length)h+='<div class="box">Aucune partie pour l\'instant.</div>';
@@ -1033,19 +1070,25 @@ function board(tab){
     return show(h+navBar("board"));
   }
   h+='<div class="tabs"><button data-act="tab" data-k="all" aria-pressed="'+(t==="all")+'">Tous les joueurs</button><button data-act="tab" data-k="fr" aria-pressed="'+(t==="fr")+'">Mes copains'+(NET.friends?" · "+NET.friends.length:"")+'</button></div>'+
-  '<p class="mut" style="font-size:12px" id="lbs">Classé sur la meilleure partie · chargement…</p><div class="list" id="lbl" style="max-height:36vh;overflow:auto;overscroll-behavior:contain"></div><div class="list" id="lbm" hidden></div>'+
+  '<div class="pers">'+[["wk","Semaine"],["tot","Total"],["rec","Record"]].map(function(x){return '<button data-act="per" data-k="'+x[0]+'" aria-pressed="'+(per===x[0])+'">'+x[1]+'</button>';}).join("")+'</div>'+
+  '<div class="row sb" style="gap:8px;font-size:12px"><span class="mut" id="lbs">'+'Chargement…</span>'+(per==="wk"?'<span style="color:#FFB020;font-weight:600;white-space:nowrap">Remise à zéro dans '+weekLeft()+'</span>':'')+'</div>'+
+  (per==="wk"?'<div style="background:#14161D;border:1px solid #FFB020;border-radius:12px;padding:8px 12px;font-size:13px;display:flex;gap:10px;align-items:center"><span aria-hidden="true" style="width:26px;height:34px;border-radius:6px;border:2px solid #FFB020;flex:none"></span><span>Dimanche soir, les 3 premiers gagnent <b style="color:#FFB020">une carte rare</b>.</span></div>':'')+
+  '<div class="list" id="lbl" style="max-height:36vh;overflow:auto;overscroll-behavior:contain"></div><div class="list" id="lbm" hidden></div>'+
   defiList()+'<div class="box" style="padding:12px"><div class="row sb"><div><p class="mut" style="font-size:12px">Ton code copain</p><p class="rc" style="font-size:24px;letter-spacing:1px;white-space:nowrap">'+esc(myCode())+'</p></div><button class="ghost" data-act="invite" style="border-color:#C8F53C;color:#C8F53C;width:auto;padding:0 12px;white-space:nowrap;font-size:14px">Inviter un copain</button></div>'+
   '<div class="row" style="gap:8px;margin-top:10px;align-items:flex-end"><div style="flex:1"><label class="l" for="fc">Code d\'un copain ou d\'un défi</label><input type="text" id="fc" maxlength="9" placeholder="ABCD-1234" autocapitalize="characters" autocomplete="off"></div><button class="ghost" data-act="friend-add" style="width:auto;padding:0 16px;background:#C8F53C;color:#0B0C10;border:none;font-weight:700">Ajouter</button></div><p class="fb" id="fb" role="status"></p></div>';
   show(h+navBar("board"));
-  var at=t;syncMe().then(function(){return at==="fr"?loadFriends():loadTop();}).then(function(l){
-    if(!$("lbl")||(S.tab==="fr"?"fr":"all")!==at)return;
+  var at=t;syncMe().then(function(){return at==="fr"?loadFriends():loadPer(per);}).then(function(l){
+    if(!$("lbl")||(S.tab==="fr"?"fr":"all")!==at||(S.per==="tot"||S.per==="rec"?S.per:"wk")!==per)return;
     var rows=l.slice(),meIn=rows.some(function(p){return p.id===S.fb.uid;}),out="";
     if(at==="fr"&&!meIn){rows.push(myRow());meIn=true;}
-    rows.sort(function(a,b){return(b.best||0)-(a.best||0);});
-    rows.forEach(function(p,i){out+=lbRow(i+1,p,p.id===S.fb.uid);});
-    if(at==="all"&&!meIn&&$("lbm")){$("lbm").hidden=false;$("lbm").innerHTML=lbRow(NET.rank||rows.length+1,myRow(),true);}
+    if(meIn)rows=rows.map(function(p){return p.id===S.fb.uid?myRow():p;});
+    if(per==="wk")rows=rows.filter(function(p){return lbVal(p,per)>0||(at==="fr");});
+    rows.sort(function(a,b){return lbVal(b,per)-lbVal(a,per);});
+    rows.forEach(function(p,i){out+=lbRow(i+1,p,p.id===S.fb.uid,lbVal(p,per));});
+    if(at==="all"&&!meIn&&$("lbm")){var mv=lbVal(myRow(),per),rk=per==="rec"?(NET.rank||rows.length+1):((NET.tops&&NET.tops[per]&&NET.tops[per].rank)||0);$("lbm").hidden=false;$("lbm").innerHTML=lbRow(rk||"—",myRow(),true,per==="wk"&&!mv?null:mv);}
+    if(at==="all"&&!rows.length)out+='<p class="mut" style="text-align:center;padding:12px">'+(per==="wk"?"Personne n'a encore joué cette semaine : la première place est à prendre.":"Aucun joueur classé pour l'instant.")+'</p>';
     if(at==="fr"&&rows.length<2)out+='<p class="mut" style="text-align:center;padding:12px">Aucun copain pour l\'instant : partage ton code ou ajoute le sien.</p>';
-    $("lbl").innerHTML=out;$("lbs").textContent="Classé sur la meilleure partie · à jour";
+    $("lbl").innerHTML=out;$("lbs").textContent=LBT[per];
   }).catch(function(e){if($("lbs"))$("lbs").textContent="Connexion impossible pour le moment. Réessaie plus tard.";NET.err=String(e.message||e);});
 }
 function proposer(){
@@ -1093,7 +1136,7 @@ function shareText(t){var fb=$("fb");function say(m){if(fb){fb.textContent=m;fb.
 
 /* ---------- Actions ---------- */
 var ACT={
-  home:home,board:function(){board();},tab:function(el){board(el.getAttribute("data-k"));},
+  home:home,board:function(){board();},tab:function(el){board(el.getAttribute("data-k"));},per:function(el){S.per=el.getAttribute("data-k");save();board();},
   "defi-new":function(){if(!online())return shareText(G&&G.share||"Viens jouer à Plein Phare !");if(G.defi){var id=G.defi;if(myDefi(id).mine)defiShare(id);return defiView(id);}var fb=$("fb");if(fb){fb.textContent="Création du défi…";fb.style.color="#B4B9C6";}defiCreate().then(function(id){defiShare(id);if($("fb"))$("fb").textContent="Défi créé : envoie le lien à tes copains. Résultat dans "+DEFI_H+" h.";},function(){if($("fb")){$("fb").textContent="Connexion impossible : le défi n'a pas pu être créé.";$("fb").style.color="#FF7A6B";}});},
   "defi-open":function(el){defiView(el.getAttribute("data-k"));},"defi-go":function(){defiPlay();},"defi-share":function(el){defiShare(el.getAttribute("data-k"));},"defi-detail":function(){defiDetail();},"defi-back":function(){if(NET.defi)defiEnd(NET.defi);else home();},
   "defi-revanche":function(el){S.mode=+el.getAttribute("data-m")||S.mode;save();NET.revanche=true;ACT.start({getAttribute:function(){return el.getAttribute("data-z");}});},
@@ -1183,8 +1226,8 @@ function intro(){var el=$("intro");if(!el)return;var seen=0;try{seen=sessionStor
   var calm=window.matchMedia&&window.matchMedia("(prefers-reduced-motion:reduce)").matches;
   if(!calm){setTimeout(function(){tone(1400,900,0.05,"square",0.025);},600);setTimeout(function(){tone(1500,1000,0.05,"square",0.025);},1000);setTimeout(function(){tone(180,620,0.55,"triangle",0.05);},1090);}
   setTimeout(end,calm?1400:4000);}
-var BUILD="39";
-load();contentBoot();rpLoad();home();intro();setTimeout(contentSync,1500);setTimeout(cloudCheck,2500);
+var BUILD="40";
+load();contentBoot();rpLoad();home();intro();setTimeout(contentSync,1500);setTimeout(cloudCheck,2500);setTimeout(weekPrize,5000);
 try{if(window.PPNative&&PPNative.booted&&$("app")&&$("app").innerHTML.length>50)PPNative.booted();}catch(e){}
 document.addEventListener("visibilitychange",function(){if(document.hidden)cloudSave(false);else if(!G&&Date.now()-(NET.ckAt||0)>600000){NET.ckAt=Date.now();cloudCheck();}});
 </script>
