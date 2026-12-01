@@ -1001,7 +1001,7 @@ function sendMod(col,o){if(!online())return;fbTok().then(function(tok){o.uid=S.f
 /* ---------- Statistiques anonymes par question : combien de fois posée, combien de fois réussie du premier coup ---------- */
 var ST_KEY="pleinphare-stats";
 function stHash(s){var h=5381;for(var i=0;i<s.length;i++)h=((h*33)^s.charCodeAt(i))>>>0;return h.toString(36);}
-function stKey(it){return it.type==="qcm"?"q"+stHash(it.q.q):it.rp?it.rp.p.id:"p"+stHash(it.car.n)+(it.zoom?"z":"");}
+function stKey(it){return it.type==="qcm"?"q"+stHash(it.q.q+"|"+it.q.a[0]):it.rp?it.rp.p.id:"p"+stHash(it.car.n)+(it.zoom?"z":"");}
 function stLoad(){try{var o=JSON.parse(localStorage.getItem(ST_KEY)||"{}");if(o&&o.d&&typeof o.d==="object")return o;}catch(e){}return{d:{},m:0};}
 function stSave(o){try{localStorage.setItem(ST_KEY,JSON.stringify(o));}catch(e){}}
 function stAdd(items){var o=stLoad();items.forEach(function(it){if(!it||!it.done)return;try{var k=stKey(it),v=o.d[k]||[0,0,0];v[0]++;if(it.first)v[1]++;v[2]+=(it.list&&it.list.length)||0;o.d[k]=v;}catch(e){}});stSave(o);}
@@ -1265,7 +1265,7 @@ function intro(){var el=$("intro");if(!el)return;var seen=0;try{seen=sessionStor
   var calm=window.matchMedia&&window.matchMedia("(prefers-reduced-motion:reduce)").matches;
   if(!calm){setTimeout(function(){tone(1400,900,0.05,"square",0.025);},600);setTimeout(function(){tone(1500,1000,0.05,"square",0.025);},1000);setTimeout(function(){tone(180,620,0.55,"triangle",0.05);},1090);}
   setTimeout(end,calm?1400:4000);}
-var BUILD="44";
+var BUILD="45";
 load();contentBoot();rpLoad();home();intro();setTimeout(contentSync,1500);setTimeout(cloudCheck,2500);setTimeout(weekPrize,5000);setTimeout(nnSync,7000);
 try{if(window.PPNative&&PPNative.booted&&$("app")&&$("app").innerHTML.length>50)PPNative.booted();}catch(e){}
 document.addEventListener("visibilitychange",function(){if(document.hidden)cloudSave(false);else if(!G&&Date.now()-(NET.ckAt||0)>600000){NET.ckAt=Date.now();cloudCheck();}});
