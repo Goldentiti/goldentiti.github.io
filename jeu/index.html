@@ -587,6 +587,7 @@ function afterQ(it,resumed){
     var a2=$("after");if(a2)a2.innerHTML='<div role="status" style="border:2px solid '+colI+';background:'+(okI?"#17240F":"#3A1F1D")+';border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:12px"><b aria-hidden="true" style="font-size:20px;color:'+colI+'">'+(okI?"✓":"✕")+'</b><div style="flex:1;min-width:0"><p style="font-weight:600;font-size:15px">'+(okI?"Bonne réponse":(it.skip?"Question passée":"Raté"))+'</p><p class="mut" style="font-size:12px">'+(okI?(it.first?"Trouvé au zoom "+it.pal+"/4":"Trouvé après erreur · zoom "+it.pal+"/4")+" · +"+(it.cr||0)+" crédits":"La bonne réponse est ci-dessous")+'</p></div><b class="rc" style="font-size:22px;color:'+colI+'">+'+(it.pts||0)+'</b></div>'+
       '<div style="margin-top:12px"><span class="tag" style="background:'+it.kd[1]+'">'+it.kd[0]+'</span><p class="rc" style="font-size:26px;margin-top:6px;letter-spacing:0">'+esc(it.good)+'</p>'+(e?'<p style="font-size:14px;line-height:1.5;margin-top:8px;color:#D6D9E0">'+esc(e)+'</p>':'')+'</div>'+
       '<button class="go" data-act="next" id="nx" style="margin-top:14px"><b class="rc">QUESTION SUIVANTE</b></button><button data-act="report" class="ghost" style="margin-top:8px;font-size:13px;color:#B4B9C6;font-weight:400">Signaler une erreur sur cette question</button><div id="rep"></div>';
+    if(S.pace)adv=setTimeout(nextQ,Math.max(S.pace,2500)+1500);
     return;
   }
   var h="";
@@ -1265,7 +1266,7 @@ function intro(){var el=$("intro");if(!el)return;var seen=0;try{seen=sessionStor
   var calm=window.matchMedia&&window.matchMedia("(prefers-reduced-motion:reduce)").matches;
   if(!calm){setTimeout(function(){tone(1400,900,0.05,"square",0.025);},600);setTimeout(function(){tone(1500,1000,0.05,"square",0.025);},1000);setTimeout(function(){tone(180,620,0.55,"triangle",0.05);},1090);}
   setTimeout(end,calm?1400:4000);}
-var BUILD="46";
+var BUILD="47";
 load();contentBoot();rpLoad();home();intro();setTimeout(contentSync,1500);setTimeout(cloudCheck,2500);setTimeout(weekPrize,5000);setTimeout(nnSync,7000);
 try{if(window.PPNative&&PPNative.booted&&$("app")&&$("app").innerHTML.length>50)PPNative.booted();}catch(e){}
 document.addEventListener("visibilitychange",function(){if(document.hidden)cloudSave(false);else if(!G&&Date.now()-(NET.ckAt||0)>600000){NET.ckAt=Date.now();cloudCheck();}});
