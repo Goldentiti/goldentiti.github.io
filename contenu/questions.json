@@ -1,5 +1,5 @@
 {
-"v": 3,
+"v": 4,
 "add": [
 {
 "c": "FR",
@@ -1162,6 +1162,845 @@
 ],
 "e": "Sa maxime : simplifier, puis ajouter de la légèreté.",
 "on": "2026-12-12"
+},
+{
+"c": "US",
+"t": "JV",
+"d": 1,
+"q": "Quel studio développe la série Grand Theft Auto ?",
+"a": [
+"Rockstar Games",
+"Electronic Arts",
+"Ubisoft",
+"Activision"
+],
+"e": "Le premier GTA est sorti en 1997."
+},
+{
+"c": "UK",
+"t": "JV",
+"d": 3,
+"q": "Le film « Gran Turismo » (2023) raconte l'histoire vraie de quel joueur devenu pilote ?",
+"a": [
+"Jann Mardenborough",
+"Lucas Ordóñez",
+"Lando Norris",
+"Max Verstappen"
+],
+"e": "Il a remporté la GT Academy en 2011."
+},
+{
+"c": "IT",
+"t": "JV",
+"d": 2,
+"q": "Quelle Ferrari blanche conduit Sonny Crockett dans « Deux flics à Miami » ?",
+"a": [
+"Une Testarossa",
+"Une 308 GTS",
+"Une 328 GTB",
+"Une F40"
+],
+"e": "Dans les premières saisons, il roulait dans une réplique de Daytona noire."
+},
+{
+"c": "US",
+"t": "JV",
+"d": 1,
+"q": "Dans le film « Transformers » (2007), en quelle voiture se transforme Bumblebee ?",
+"a": [
+"Une Chevrolet Camaro",
+"Une Ford Mustang",
+"Une Dodge Challenger",
+"Une Chevrolet Corvette"
+],
+"e": "Dans le dessin animé d'origine, c'était une Coccinelle."
+},
+{
+"c": "JP",
+"t": "JV",
+"d": 1,
+"q": "Dans Mario Kart, quelle carapace vise le joueur en tête de la course ?",
+"a": [
+"La carapace bleue",
+"La carapace rouge",
+"La carapace verte",
+"La carapace dorée"
+],
+"e": "Elle est apparue dans Mario Kart 64."
+},
+{
+"c": "UK",
+"t": "JV",
+"d": 2,
+"q": "Dans « L'or se barre » (The Italian Job, 1969), quelles voitures servent à la fuite dans Turin ?",
+"a": [
+"Des Mini Cooper",
+"Des Fiat 500",
+"Des Lancia Fulvia",
+"Des Alfa Romeo Giulia"
+],
+"e": "Trois Mini, une rouge, une blanche et une bleue."
+},
+{
+"c": "FR",
+"t": "JV",
+"d": 2,
+"q": "Dans « Le Corniaud » (1965), quelle voiture de Bourvil est pulvérisée dès le début du film ?",
+"a": [
+"Une Citroën 2CV",
+"Une Renault 4",
+"Une Renault Dauphine",
+"Une Fiat 500"
+],
+"e": "« Maintenant, elle va marcher beaucoup moins bien, forcément ! »"
+},
+{
+"c": "US",
+"t": "JV",
+"d": 3,
+"q": "Quelle voiture conduit Walter White au début de « Breaking Bad » ?",
+"a": [
+"Une Pontiac Aztek",
+"Une Chrysler PT Cruiser",
+"Une Toyota Prius",
+"Une Volvo 240"
+],
+"e": "Souvent citée parmi les voitures les plus laides jamais produites."
+},
+{
+"c": "JP",
+"t": "JV",
+"d": 1,
+"q": "Sur quelle console joue-t-on à Mario Kart 8 Deluxe ?",
+"a": [
+"La Nintendo Switch",
+"La PlayStation 5",
+"La Xbox Series",
+"La Wii"
+],
+"e": "C'est le jeu le plus vendu de la console."
+},
+{
+"c": "FR",
+"t": "JV",
+"d": 3,
+"q": "Dans « Le Corniaud », quelle américaine Bourvil doit-il convoyer de Naples à Bordeaux ?",
+"a": [
+"Une Cadillac",
+"Une Lincoln",
+"Une Buick",
+"Une Chevrolet"
+],
+"e": "Un cabriolet Cadillac DeVille, bourré de marchandises de contrebande."
+},
+{
+"c": "IT",
+"t": "JV",
+"d": 3,
+"q": "Dans « Amicalement vôtre », quelle voiture conduit Danny Wilde ?",
+"a": [
+"Une Ferrari Dino",
+"Une Aston Martin DBS",
+"Une Jaguar Type E",
+"Une Maserati Ghibli"
+],
+"e": "L'Aston Martin DBS est celle de Lord Brett Sinclair."
+},
+{
+"c": "FR",
+"t": "JV",
+"d": 3,
+"q": "Quel studio français a créé la série « TrackMania » ?",
+"a": [
+"Nadeo",
+"Eden Games",
+"Kylotonn",
+"Quantic Dream"
+],
+"e": "Le premier jeu est sorti en 2003."
+},
+{
+"c": "US",
+"t": "JV",
+"d": 2,
+"q": "Dans « Shérif, fais-moi peur », quel modèle est la « General Lee » ?",
+"a": [
+"Une Dodge Charger",
+"Une Pontiac GTO",
+"Une Ford Torino",
+"Une Chevrolet Chevelle"
+],
+"e": "Une Charger de 1969, orange, portes soudées."
+},
+{
+"c": "DE",
+"t": "JV",
+"d": 2,
+"q": "Quel numéro porte Choupette, la Coccinelle de « Un amour de Coccinelle » ?",
+"a": [
+"53",
+"13",
+"7",
+"66"
+],
+"e": "Elle s'appelle Herbie en version originale."
+},
+{
+"c": "US",
+"t": "JV",
+"d": 2,
+"q": "Dans « Christine » de John Carpenter, quelle est la voiture maléfique ?",
+"a": [
+"Une Plymouth Fury",
+"Une Chevrolet Bel Air",
+"Une Cadillac Eldorado",
+"Une Ford Thunderbird"
+],
+"e": "Une Fury de 1958, rouge et blanche, d'après le roman de Stephen King."
+},
+{
+"c": "UK",
+"t": "JV",
+"d": 2,
+"q": "Dans « GoldenEye » (1995), quelle BMW James Bond conduit-il ?",
+"a": [
+"Une Z3",
+"Une Z8",
+"Une Série 7",
+"Une M3"
+],
+"e": "Le roadster venait tout juste d'être présenté.",
+"on": "2026-12-17"
+},
+{
+"c": "IT",
+"t": "JV",
+"d": 3,
+"q": "Dans « Le Lauréat » (1967), quel cabriolet conduit Dustin Hoffman ?",
+"a": [
+"Une Alfa Romeo Spider",
+"Une MG B",
+"Une Triumph TR4",
+"Une Fiat 124 Spider"
+],
+"e": "Le film a rendu célèbre le Spider Duetto aux États-Unis.",
+"on": "2026-12-17"
+},
+{
+"c": "IT",
+"t": "JV",
+"d": 3,
+"q": "Dans « La Folle Journée de Ferris Bueller », quelle Ferrari les héros « empruntent »-ils ?",
+"a": [
+"Une 250 GT California",
+"Une 308 GTS",
+"Une Testarossa",
+"Une Daytona"
+],
+"e": "Les voitures du tournage étaient des répliques.",
+"on": "2026-12-17"
+},
+{
+"c": "US",
+"t": "JV",
+"d": 2,
+"q": "Quelle marque fabrique la camionnette de « L'Agence tous risques » ?",
+"a": [
+"GMC",
+"Ford",
+"Dodge",
+"Volkswagen"
+],
+"e": "Un GMC Vandura noir et gris à bande rouge.",
+"on": "2026-12-17"
+},
+{
+"c": "IT",
+"t": "JV",
+"d": 1,
+"q": "Quelle Ferrari conduit Magnum dans la série du même nom ?",
+"a": [
+"Une 308 GTS",
+"Une Testarossa",
+"Une F40",
+"Une Mondial"
+],
+"e": "Elle appartient en réalité à Robin Masters.",
+"on": "2026-12-17"
+},
+{
+"c": "US",
+"t": "JV",
+"d": 3,
+"q": "Sur quel modèle est basée la Bluesmobile des « Blues Brothers » ?",
+"a": [
+"Une Dodge Monaco",
+"Une Ford Crown Victoria",
+"Une Chevrolet Caprice",
+"Une Plymouth Fury"
+],
+"e": "Une ancienne voiture de police achetée aux enchères.",
+"on": "2026-12-17"
+},
+{
+"c": "US",
+"t": "JV",
+"d": 3,
+"q": "Sur quelle île d'Hawaï se déroule « Test Drive Unlimited » (2006) ?",
+"a": [
+"Oahu",
+"Maui",
+"Kauai",
+"Hawaï"
+],
+"e": "L'île entière a été modélisée.",
+"on": "2026-12-17"
+},
+{
+"c": "US",
+"t": "JV",
+"d": 2,
+"q": "Dans « Cars », quel genre de véhicule est Martin ?",
+"a": [
+"Une dépanneuse",
+"Un camion de pompiers",
+"Un tracteur",
+"Un taxi"
+],
+"e": "Il s'appelle Mater en version originale.",
+"on": "2026-12-17"
+},
+{
+"c": "DE",
+"t": "JV",
+"d": 2,
+"q": "Quelle voiture est l'emblème de « Need for Speed: Most Wanted » (2005) ?",
+"a": [
+"La BMW M3 GTR",
+"La Nissan Skyline GT-R",
+"La Porsche Carrera GT",
+"La Ford GT"
+],
+"e": "Blanche à bandes bleues.",
+"on": "2026-12-17"
+},
+{
+"c": "FR",
+"t": "JV",
+"d": 2,
+"q": "Dans « Fantômas se déchaîne » (1965), quelle voiture se transforme en avion ?",
+"a": [
+"Une Citroën DS",
+"Une Peugeot 404",
+"Une Renault 16",
+"Une Panhard 24"
+],
+"e": "Des ailes sortent des flancs de la DS, qui décolle sous le nez de Juve.",
+"on": "2026-12-18"
+},
+{
+"c": "UK",
+"t": "JV",
+"d": 2,
+"q": "Dans quel pays se déroule Forza Horizon 4 ?",
+"a": [
+"La Grande-Bretagne",
+"L'Australie",
+"L'Italie",
+"Le Japon"
+],
+"e": "Le jeu a introduit les quatre saisons.",
+"on": "2026-12-18"
+},
+{
+"c": "DE",
+"t": "JV",
+"d": 2,
+"q": "Dans « Cars », Sally est inspirée de quelle voiture ?",
+"a": [
+"Une Porsche 911",
+"Une Audi TT",
+"Une Mazda MX-5",
+"Une Chevrolet Corvette"
+],
+"e": "Une 911 Carrera du début des années 2000.",
+"on": "2026-12-18"
+},
+{
+"c": "FR",
+"t": "JV",
+"d": 2,
+"q": "Dans le premier « Le Transporteur » (2002), quelle marque conduit Frank Martin ?",
+"a": [
+"BMW",
+"Audi",
+"Mercedes-Benz",
+"Jaguar"
+],
+"e": "Une Série 7 à boîte manuelle. Il passe à l'Audi A8 dans les films suivants.",
+"on": "2026-12-18"
+},
+{
+"c": "US",
+"t": "JV",
+"d": 1,
+"q": "Dans quelle ville fictive se déroule GTA V ?",
+"a": [
+"Los Santos",
+"Liberty City",
+"Vice City",
+"San Fierro"
+],
+"e": "Elle est inspirée de Los Angeles.",
+"on": "2026-12-18"
+},
+{
+"c": "US",
+"t": "JV",
+"d": 1,
+"q": "Quelle marque fabrique la voiture que Clint Eastwood bichonne dans « Gran Torino » ?",
+"a": [
+"Ford",
+"Chevrolet",
+"Dodge",
+"Pontiac"
+],
+"e": "Une Gran Torino de 1972.",
+"on": "2026-12-18"
+},
+{
+"c": "UK",
+"t": "JV",
+"d": 1,
+"q": "Quelle Aston Martin James Bond conduit-il dans « Goldfinger » (1964) ?",
+"a": [
+"La DB5",
+"La DB4",
+"La DBS",
+"La V8 Vantage"
+],
+"e": "Siège éjectable, mitrailleuses et plaques tournantes : la plus célèbre des voitures de 007.",
+"on": "2026-12-18"
+},
+{
+"c": "JP",
+"t": "JV",
+"d": 2,
+"q": "Quel éditeur a créé la série de jeux de course « Ridge Racer » ?",
+"a": [
+"Namco",
+"Sega",
+"Konami",
+"Sony"
+],
+"e": "Le premier épisode date de 1993.",
+"on": "2026-12-18"
+},
+{
+"c": "JP",
+"t": "JV",
+"d": 3,
+"q": "Qui a créé la série Gran Turismo ?",
+"a": [
+"Kazunori Yamauchi",
+"Shigeru Miyamoto",
+"Hideo Kojima",
+"Yu Suzuki"
+],
+"e": "Il est aussi pilote de course.",
+"on": "2026-12-18"
+},
+{
+"c": "US",
+"t": "JV",
+"d": 2,
+"q": "Dans « Starsky et Hutch », quelle voiture rouge à bande blanche conduit Starsky ?",
+"a": [
+"Une Ford Gran Torino",
+"Une Chevrolet Camaro",
+"Une Dodge Charger",
+"Une Pontiac GTO"
+],
+"e": "Hutch la surnomme la « tomate rayée ».",
+"on": "2026-12-18"
+},
+{
+"c": "JP",
+"t": "JV",
+"d": 2,
+"q": "Dans le manga « Initial D », quelle voiture conduit Takumi pour livrer le tofu ?",
+"a": [
+"Une Toyota AE86",
+"Une Nissan Skyline GT-R",
+"Une Mazda RX-7",
+"Une Honda Civic"
+],
+"e": "Une Sprinter Trueno blanche et noire.",
+"on": "2026-12-18"
+},
+{
+"c": "FR",
+"t": "JV",
+"d": 2,
+"q": "Quelle voiture française conduit l'inspecteur Columbo ?",
+"a": [
+"Une Peugeot 403 cabriolet",
+"Une Citroën DS",
+"Une Renault Dauphine",
+"Une Simca Aronde"
+],
+"e": "Un modèle très rare, choisi par Peter Falk lui-même.",
+"on": "2026-12-18"
+},
+{
+"c": "JP",
+"t": "JV",
+"d": 2,
+"q": "Sur quelle console est sorti le tout premier Mario Kart, en 1992 ?",
+"a": [
+"La Super Nintendo",
+"La Nintendo 64",
+"La Game Boy",
+"La NES"
+],
+"e": "Le jeu s'appelait Super Mario Kart.",
+"on": "2026-12-18"
+},
+{
+"c": "FR",
+"t": "JV",
+"d": 2,
+"q": "Quel éditeur français publie la série « The Crew » ?",
+"a": [
+"Ubisoft",
+"Focus Entertainment",
+"Nacon",
+"Gameloft"
+],
+"e": "Elle est développée par le studio lyonnais Ivory Tower.",
+"on": "2026-12-19"
+},
+{
+"c": "XX",
+"t": "JV",
+"d": 2,
+"q": "Dans « Mad Max », sur quelle voiture est basée l'Interceptor noire de Max ?",
+"a": [
+"Une Ford Falcon",
+"Une Holden Monaro",
+"Une Ford Mustang",
+"Une Dodge Charger"
+],
+"e": "Une Falcon XB GT coupé, modèle propre à l'Australie.",
+"on": "2026-12-19"
+},
+{
+"c": "US",
+"t": "JV",
+"d": 3,
+"q": "Dans « Jurassic Park » (1993), quelle marque fournit les voitures de visite du parc ?",
+"a": [
+"Ford",
+"Toyota",
+"Land Rover",
+"Chevrolet"
+],
+"e": "Des Ford Explorer guidés par un rail.",
+"on": "2026-12-19"
+},
+{
+"c": "US",
+"t": "JV",
+"d": 2,
+"q": "À quelle vitesse la DeLorean de « Retour vers le futur » doit-elle rouler pour voyager dans le temps ?",
+"a": [
+"88 miles à l'heure",
+"55 miles à l'heure",
+"100 miles à l'heure",
+"121 miles à l'heure"
+],
+"e": "Soit environ 142 km/h.",
+"on": "2026-12-19"
+},
+{
+"c": "DE",
+"t": "JV",
+"d": 2,
+"q": "Quelle voiture pilote Steve McQueen dans le film « Le Mans » (1971) ?",
+"a": [
+"Une Porsche 917",
+"Une Ferrari 512",
+"Une Ford GT40",
+"Une Matra"
+],
+"e": "Aux couleurs bleu et orange Gulf.",
+"on": "2026-12-19"
+},
+{
+"c": "US",
+"t": "JV",
+"d": 1,
+"q": "Dans « Retour vers le futur », quelle voiture sert de machine à voyager dans le temps ?",
+"a": [
+"Une DeLorean DMC-12",
+"Une Pontiac Fiero",
+"Une Lotus Esprit",
+"Une Ferrari 308"
+],
+"e": "Carrosserie en inox et portes papillon : la DeLorean n'a été produite que de 1981 à 1982.",
+"on": "2026-12-19"
+},
+{
+"c": "US",
+"t": "JV",
+"d": 3,
+"q": "Quelle voiture conduisent Wayne et Garth dans « Wayne's World » ?",
+"a": [
+"Une AMC Pacer",
+"Une Ford Pinto",
+"Une Chevrolet Vega",
+"Une Volkswagen Golf"
+],
+"e": "Bleu ciel, avec des flammes peintes sur les ailes.",
+"on": "2026-12-19"
+},
+{
+"c": "US",
+"t": "JV",
+"d": 2,
+"q": "Comment s'appelle la camionnette de Scooby-Doo et ses amis ?",
+"a": [
+"La Mystery Machine",
+"Le Magic Bus",
+"La Ghost Mobile",
+"Le Scooby Van"
+],
+"e": "Bleue et verte, décorée de fleurs orange.",
+"on": "2026-12-19"
+},
+{
+"c": "DE",
+"t": "JV",
+"d": 3,
+"q": "Quelle berline les malfaiteurs utilisent-ils dans les poursuites de « Ronin » (1998) ?",
+"a": [
+"Une Audi S8",
+"Une BMW M5",
+"Une Mercedes-Benz 500 E",
+"Une Jaguar XJ"
+],
+"e": "Les poursuites ont été tournées à Nice et à Paris.",
+"on": "2026-12-20"
+},
+{
+"c": "IT",
+"t": "JV",
+"d": 2,
+"q": "Dans le jeu d'arcade « OutRun » (1986), quelle voiture rouge pilote-t-on ?",
+"a": [
+"Une Ferrari Testarossa",
+"Une Lamborghini Countach",
+"Une Porsche 911",
+"Une Chevrolet Corvette"
+],
+"e": "En version cabriolet, cheveux au vent.",
+"on": "2026-12-20"
+},
+{
+"c": "UK",
+"t": "JV",
+"d": 1,
+"q": "Quelle voiture conduit Mr. Bean ?",
+"a": [
+"Une Mini",
+"Une Fiat 500",
+"Une Austin Allegro",
+"Une Citroën 2CV"
+],
+"e": "Vert citron à capot noir, fermée par un cadenas.",
+"on": "2026-12-20"
+},
+{
+"c": "UK",
+"t": "JV",
+"d": 2,
+"q": "Quel studio britannique développe les jeux officiels de Formule 1 depuis 2009 ?",
+"a": [
+"Codemasters",
+"Rockstar North",
+"Criterion",
+"Playground Games"
+],
+"e": "Le studio appartient à Electronic Arts depuis 2021.",
+"on": "2026-12-20"
+},
+{
+"c": "JP",
+"t": "JV",
+"d": 2,
+"q": "Dans le premier « Fast and Furious » (2001), quelle japonaise orange Brian pilote-t-il à la fin du film ?",
+"a": [
+"Une Toyota Supra",
+"Une Nissan Skyline",
+"Une Mazda RX-7",
+"Une Honda S2000"
+],
+"e": "Elle affronte la Dodge Charger de Dom.",
+"on": "2026-12-20"
+},
+{
+"c": "US",
+"t": "JV",
+"d": 2,
+"q": "Dans « 60 secondes chrono » (2000), quel modèle porte le nom de code « Eleanor » ?",
+"a": [
+"Une Ford Mustang Shelby GT500",
+"Une Chevrolet Corvette",
+"Une Dodge Viper",
+"Une Ferrari 550 Maranello"
+],
+"e": "Une Mustang de 1967.",
+"on": "2026-12-20"
+},
+{
+"c": "US",
+"t": "JV",
+"d": 3,
+"q": "Dans « Cars », Doc Hudson est inspiré de quelle voiture ?",
+"a": [
+"Une Hudson Hornet",
+"Une Chevrolet Bel Air",
+"Une Ford Thunderbird",
+"Une Plymouth Fury"
+],
+"e": "La Hudson Hornet a dominé le NASCAR au début des années 1950.",
+"on": "2026-12-20"
+},
+{
+"c": "JP",
+"t": "JV",
+"d": 3,
+"q": "Quelle voiture rouge ouvre « Baby Driver » par une course-poursuite ?",
+"a": [
+"Une Subaru Impreza WRX",
+"Une Mitsubishi Lancer Evolution",
+"Une Honda Civic Type R",
+"Une Dodge Charger"
+],
+"e": "Le film d'Edgar Wright est sorti en 2017.",
+"on": "2026-12-20"
+},
+{
+"c": "FR",
+"t": "JV",
+"d": 2,
+"q": "Dans « Un homme et une femme » de Claude Lelouch, quelle voiture conduit Jean-Louis Trintignant ?",
+"a": [
+"Une Ford Mustang",
+"Une Alpine A110",
+"Une Porsche 911",
+"Une Matra Djet"
+],
+"e": "Son personnage est pilote ; la Mustang est engagée au Rallye de Monte-Carlo dans le film.",
+"on": "2026-12-20"
+},
+{
+"c": "JP",
+"t": "JV",
+"d": 2,
+"q": "Quel éditeur japonais a créé « Crazy Taxi » ?",
+"a": [
+"Sega",
+"Nintendo",
+"Namco",
+"Capcom"
+],
+"e": "Sorti en arcade en 1999.",
+"on": "2026-12-20"
+},
+{
+"c": "IT",
+"t": "JV",
+"d": 3,
+"q": "De quel pays vient la simulation « Assetto Corsa » ?",
+"a": [
+"L'Italie",
+"L'Allemagne",
+"Le Royaume-Uni",
+"Le Japon"
+],
+"e": "Elle est développée par Kunos Simulazioni, près de Rome.",
+"on": "2026-12-20"
+},
+{
+"c": "US",
+"t": "JV",
+"d": 1,
+"q": "Quel film de 2019 raconte la victoire de Ford sur Ferrari aux 24 Heures du Mans 1966 ?",
+"a": [
+"Le Mans 66",
+"Rush",
+"Gran Turismo",
+"Jours de tonnerre"
+],
+"e": "Avec Matt Damon en Carroll Shelby et Christian Bale en Ken Miles.",
+"on": "2026-12-20"
+},
+{
+"c": "US",
+"t": "JV",
+"d": 2,
+"q": "Dans « Thelma et Louise », quel cabriolet conduisent les deux héroïnes ?",
+"a": [
+"Une Ford Thunderbird",
+"Une Cadillac Eldorado",
+"Une Chevrolet Impala",
+"Une Ford Mustang"
+],
+"e": "Une Thunderbird de 1966.",
+"on": "2026-12-20"
+},
+{
+"c": "US",
+"t": "JV",
+"d": 2,
+"q": "Comment s'appelle la Batmobile de la trilogie « The Dark Knight » ?",
+"a": [
+"Le Tumbler",
+"Le Batpod",
+"L'Interceptor",
+"Le Batwing"
+],
+"e": "Le Batpod est la moto qui s'en détache.",
+"on": "2026-12-20"
+},
+{
+"c": "UK",
+"t": "JV",
+"d": 1,
+"q": "Le film « Rush » (2013) raconte la rivalité entre quels deux pilotes de F1 ?",
+"a": [
+"Niki Lauda et James Hunt",
+"Alain Prost et Ayrton Senna",
+"Michael Schumacher et Damon Hill",
+"Jackie Stewart et Jochen Rindt"
+],
+"e": "Le film suit la saison 1976.",
+"on": "2026-12-20"
+},
+{
+"c": "UK",
+"t": "JV",
+"d": 1,
+"q": "Quel pilote écossais a donné son nom à une célèbre série de jeux de rallye ?",
+"a": [
+"Colin McRae",
+"Richard Burns",
+"Jackie Stewart",
+"Jim Clark"
+],
+"e": "Le premier jeu est sorti en 1998 ; la série est devenue DiRT.",
+"on": "2026-12-20"
 }
 ],
 "del": []
