@@ -353,6 +353,8 @@ var CARDS={
 "Ford GT40":{y:"1964",r:2,t:"Créée pour battre Ferrari au Mans : quatre victoires de 1966 à 1969."},
 "Tesla Model S":{y:"2012",r:0,t:"La berline qui a rendu l'électrique désirable."}};
 if(typeof EXTRA!=="undefined"){EXTRA.cars.forEach(function(c){CARS.push(c);});Object.keys(EXTRA.photos).forEach(function(k){PHOTOS[k]=EXTRA.photos[k];});Object.keys(EXTRA.cards).forEach(function(k){CARDS[k]=EXTRA.cards[k];});}
+/* Raretés revues le 1er décembre 2026 : 42 Légendes choisies une à une, voitures courantes passées en Classique */
+["Alfa Romeo 8C Competizione", "Alfa Romeo Montreal", "Aston Martin DB4", "Aston Martin Lagonda", "Aston Martin One-77", "Aston Martin Vulcan", "Austin-Healey 3000", "BMW 328", "BMW 507", "Bizzarrini 5300 GT", "Bugatti Royale", "Bugatti Type 57", "Chrysler Airflow", "Citroën SM", "Cord 810", "De Tomaso Pantera", "Donkervoort D8", "Duesenberg Model J", "Ferrari SF90 Stradale", "Fiat Dino", "Ford GT", "Hispano-Suiza H6", "Honda S800", "Iso Grifo", "Jaguar XK120", "Jensen Interceptor", "Koenigsegg Agera", "Koenigsegg CCX", "Koenigsegg Regera", "Lamborghini 350 GT", "Lamborghini Aventador", "Lamborghini LM002", "Lamborghini Revuelto", "Lamborghini Sesto Elemento", "Lamborghini Veneno", "Lancia Aurelia", "Lexus LFA", "Ligier JS2", "Maserati Bora", "Maserati MC20", "Mazda 787B", "McLaren Senna", "McLaren Speedtail", "Mercedes-Benz 600", "Mercedes-Benz SLS AMG", "NSU Ro 80", "Oldsmobile 442", "Panhard 24", "Peugeot 402", "Plymouth Barracuda", "Plymouth Prowler", "Plymouth Road Runner", "Plymouth Superbird", "Pontiac GTO", "Rimac Nevera", "SSC Ultimate Aero", "Saleen S7", "Spyker C8", "Studebaker Avanti", "Stutz Bearcat", "TVR Sagaris", "Tatra 603", "Toyota 2000GT", "Volvo P1800"].forEach(function(k){if(CARDS[k])CARDS[k].r=1;});["AMC Gremlin", "AMC Pacer", "Alfa Romeo 75", "Austin Seven", "Citroën C3 Pluriel", "Citroën Méhari", "Citroën Traction Avant", "Dacia 1300", "Daihatsu Copen", "Fiat 124 Spider", "Fiat Barchetta", "Fiat Coupé", "Fiat X1/9", "Ford Fairlane", "Ford Pinto", "Honda Beat", "Honda CR-X", "Honda Insight", "Honda Prelude", "Honda Civic Type R", "Kia Stinger", "Lada Niva", "Lancia Thesis", "Land Rover Defender", "MG B", "MG Midget", "Mini", "Mitsubishi Eclipse", "Nissan Silvia", "Peugeot 1007", "Peugeot 203", "Peugeot RCZ", "Pontiac Aztek", "Pontiac Fiero", "Reliant Robin", "Renault Avantime", "Rover SD1", "Saab 99", "Seat 600", "Simca Aronde", "Subaru Impreza", "Suzuki Cappuccino", "Trabant 601", "Triumph Spitfire", "Volkswagen Combi", "Volkswagen Corrado", "Volkswagen Phaeton", "Volvo 240", "Volvo Amazon", "Wartburg 353", "Panhard PL 17", "Chevrolet Nova", "Chevrolet Corvair", "Mercury Cougar", "Matra Bagheera", "Matra Murena", "Maserati Biturbo"].forEach(function(k){if(CARDS[k])CARDS[k].r=0;});
 Object.keys(CARDS).forEach(function(n){var c=CARDS[n],m=/^(?:Depuis )?(\d{4})/.exec(c.y||""),car=CARS.filter(function(x){return x.n===n;})[0];if(!m||!car||/\(/.test(c.y))return;
   var y=+m[1],o=[-11,-8,-6,-4,-3,3,4,6,8,11].filter(function(d){return y+d<=2026;});o.sort(function(){return Math.random()-0.5;});
   QCM.push({c:car.c,d:3,auto:1,q:"En quelle année le modèle « "+n+" » a-t-il été lancé ?",a:[String(y)].concat(o.slice(0,3).map(function(d){return String(y+d);}))});});
@@ -380,9 +382,10 @@ var WORDS={
  el:{col:"#29C7F5",fuel:"Batterie",unit:function(n){return (n*10)+" %";},e1:"BATTERIE",e2:"À PLAT",why:"Trop d'erreurs, la batterie est vide. Recharge pour finir ta partie.",half:"CHARGE RAPIDE GRATUITE",full:"Charge complète",wait:"50 % dans ",regen:"La batterie se recharge toute seule : 10 % toutes les 2 minutes.",name:"Électrique",inf:"Illimité, sans pub"}};
 
 /* ---------- État ---------- */
-var S={v:2,name:"",moto:"",tuto:false,credits:0,xp:0,mode:3,pace:2000,snd:true,vib:true,fuel:TANK,fuelT:0,cards:[],scores:[],streak:0,bDay:"",refDay:"",refN:0,cq:0,fb:{uid:"",rt:"",code:"",g:"",nk:"",sv:"",dev:""},defis:{},wk:{id:"",p:0},tab:"all",day:"",dayGames:0,dayBonus:"",games:0,seen:{},seenCars:{},reports:[],props:[],anec:0,adAt:0,ads:0,noG:0,gAsk:0,adG:0,pwk:null,per:"wk",nn:null,wkPrize:""};
+var S={v:2,name:"",moto:"",tuto:false,credits:0,xp:0,mode:3,pace:2000,snd:true,vib:true,fuel:TANK,fuelT:0,cards:[],scores:[],streak:0,bDay:"",refDay:"",refN:0,cq:0,fb:{uid:"",rt:"",code:"",g:"",nk:"",sv:"",dev:""},defis:{},wk:{id:"",p:0},tab:"all",day:"",dayGames:0,dayBonus:"",games:0,seen:{},seenCars:{},reports:[],props:[],anec:0,adAt:0,ads:0,noG:0,gAsk:0,adG:0,pwk:null,per:"wk",nn:null,wkPrize:"",ch:0,dup:{},shop:null};
 function load(){try{var r=localStorage.getItem("pleinphare2");if(r){var o=JSON.parse(r);for(var k in S)if(o[k]!==undefined)S[k]=o[k];}}catch(e){}
   if(!PACES.some(function(x){return x[0]===S.pace;}))S.pace=2000;
+  if(!S.dup||typeof S.dup!=="object")S.dup={};S.ch=Math.max(0,Math.round(+S.ch||0));
   ["g","nk","sv","dev"].forEach(function(k){if(typeof S.fb[k]!=="string")S.fb[k]="";});
   if(!S.fb.dev){S.fb.dev=Math.random().toString(36).slice(2,10)+Date.now().toString(36);}}
 function save(){SAVE_DIRTY=1;try{localStorage.setItem("pleinphare2",JSON.stringify(S));}catch(e){}}
@@ -634,17 +637,18 @@ function finish(){
   wkRoll();S.wk.p+=G.pts;
   if(S.day!==today){S.day=today;S.dayGames=0;}
   S.dayGames++;if(S.dayGames>=3&&S.dayBonus!==today){S.dayBonus=today;S.credits+=50;bonus=50;}
-  var up=level()>before;
-  if(up||G.good>=n-1){var free=Object.keys(CARDS).filter(function(k){return S.cards.indexOf(k)<0&&PHOTOS[k];});if(free.length){var bag=[];free.forEach(function(k){var w=[5,3,2][CARDS[k].r]||1;for(var i=0;i<w;i++)bag.push(k);});card=bag[Math.floor(Math.random()*bag.length)];S.cards.push(card);}}
+  var up=level()>before,dupe=false;
+  if(up||G.good>=n-1){var all=Object.keys(CARDS).filter(function(k){return PHOTOS[k];});if(all.length){var bag=[];all.forEach(function(k){var w=([5,3,3][CARDS[k].r]||1)*(S.cards.indexOf(k)<0?2:1);for(var i=0;i<w;i++)bag.push(k);});card=bag[Math.floor(Math.random()*bag.length)];if(S.cards.indexOf(card)<0)S.cards.push(card);else{S.dup[card]=(S.dup[card]||0)+1;dupe=true;}}}
+  var chG=G.good>=n?5:0;if(chG)S.ch+=chG;
   S.scores.push({n:S.name,p:G.pts,z:G.z.n,m:MODE_N[S.mode],d:new Date().toLocaleDateString("fr-FR")});S.scores.sort(function(a,b){return b.p-a.p;});S.scores=S.scores.slice(0,50);save();
   G.share="J'ai fait "+G.pts+" points à Plein Phare ("+G.z.n+", "+MODE_N[S.mode]+"). Tu fais mieux ?";
-  G.end={n:n,up:up,gain:gain,bonus:bonus,card:card,pBefore:pBefore};NET.top=null;syncMe().then(function(){cloudSave(true);});if(G.defi){defiSubmit();if(G.modeBack){S.mode=G.modeBack;save();}}else if(G.revanche&&online()){defiCreate().then(function(id){toast("Revanche prête : partage-la avec le bouton Défier.");},function(){});}
+  G.end={n:n,up:up,gain:gain,bonus:bonus,card:card,dupe:dupe,ch:chG,pBefore:pBefore};if(chG)setTimeout(function(){toast("Partie sans faute : +"+chG+" ch");},900);NET.top=null;syncMe().then(function(){cloudSave(true);});if(G.defi){defiSubmit();if(G.modeBack){S.mode=G.modeBack;save();}}else if(G.revanche&&online()){defiCreate().then(function(id){toast("Revanche prête : partage-la avec le bouton Défier.");},function(){});}
   if(card)cardWon(card);else bilan(true);
 }
 /* Carte gagnée : un écran rien que pour elle, avant le bilan */
 function cardWon(k){
   var c=CARDS[k],col=RARC[c.r],tot=Object.keys(CARDS).length,own=S.cards.length,sub=[c.y,c.n?c.n+" exemplaires":""].filter(Boolean).join(" · ");
-  show('<div style="text-align:center;margin-top:10px"><p class="mut" style="font-size:12px;letter-spacing:2px">PARTIE TERMINÉE · '+G.good+' SUR '+G.end.n+'</p><h1 class="rc" style="font-size:44px;line-height:1.05;margin-top:6px">NOUVELLE <span style="color:'+col+'">CARTE !</span></h1></div>'+
+  show('<div style="text-align:center;margin-top:10px"><p class="mut" style="font-size:12px;letter-spacing:2px">PARTIE TERMINÉE · '+G.good+' SUR '+G.end.n+'</p><h1 class="rc" style="font-size:44px;line-height:1.05;margin-top:6px">'+(G.end.dupe?"CARTE EN ":"NOUVELLE ")+'<span style="color:'+col+'">'+(G.end.dupe?"DOUBLE":"CARTE !")+'</span></h1>'+(G.end.dupe?'<p class="mut" style="font-size:13px;margin-top:4px">À revendre '+REV[c.r]+' ch dans ton garage, ou à garder pour un échange.</p>':"")+'</div>'+
   '<div class="won" role="button" tabindex="0" aria-label="Voir la fiche de '+esc(k)+'" data-act="card" data-k="'+esc(k)+'" style="cursor:pointer;--rc:'+col+';margin:8px 14px 0;border-radius:22px;background:#14161D;border:2px solid '+col+';overflow:hidden"><div style="position:relative;height:clamp(150px,27vh,220px);background:#1F2330"><img alt="'+esc(k)+'" src="'+PHOTOS[k].s+'" style="width:100%;height:100%;object-fit:cover;display:block"><span style="position:absolute;left:12px;top:12px;background:'+col+';color:#0B0C10;font-size:12px;font-weight:700;border-radius:10px;padding:4px 10px">'+RAR[c.r]+'</span></div>'+
   '<div style="padding:12px 16px 14px"><p class="rc" style="font-size:30px;line-height:1.1;letter-spacing:0">'+esc(k)+'</p>'+(sub?'<p class="mut" style="margin-top:4px">'+esc(sub)+'</p>':'')+'</div></div>'+
   '<p class="mut late" style="text-align:center;font-size:12px">Touche la carte pour voir sa fiche</p><div class="late" style="margin:0 14px"><div class="row sb" style="font-size:13px"><span>Ton garage</span><b class="lime">'+own+' carte'+(own>1?"s":"")+' sur '+tot+'</b></div><div style="height:8px;border-radius:4px;background:#1F2330;overflow:hidden;margin-top:8px"><div style="width:'+Math.max(2,Math.round(own/tot*100))+'%;height:8px;background:#C8F53C"></div></div></div>'+
@@ -688,11 +692,11 @@ function daily(){
 /* ---------- Garage ---------- */
 function garage(){
   stop();var keys=Object.keys(CARDS),own=keys.filter(function(k){return S.cards.indexOf(k)>=0;}).sort(function(a,b){return CARDS[b].r-CARDS[a].r||(a<b?-1:1);});
-  var h='<h1 class="rc" style="font-size:34px">MON <span class="lime">GARAGE</span></h1><p class="mut">'+own.length+' carte'+(own.length>1?"s":"")+' sur '+keys.length+'. Une carte tombe à chaque niveau bouclé ou partie presque parfaite.</p><div class="grid3">';
+  var h='<h1 class="rc" style="font-size:34px">MON <span class="lime">GARAGE</span></h1><div style="display:flex;gap:10px;align-items:center;margin:2px 0 10px"><div style="flex:1;border:1px solid #C8F53C;border-radius:14px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center"><span class="mut" style="font-size:12px;letter-spacing:1px">MES CHEVAUX</span><b class="rc lime" style="font-size:24px;white-space:nowrap">'+fr(S.ch)+' ch</b></div><button class="go" data-act="shop" style="width:auto;min-height:52px;padding:0 14px;margin:0"><b class="rc" style="font-size:20px">BOUTIQUE</b></button></div><p class="mut">'+own.length+' carte'+(own.length>1?"s":"")+' sur '+keys.length+'. Une carte tombe à chaque niveau bouclé ou partie presque parfaite.</p><div class="grid3">';
   [2,1,0].forEach(function(r){var tot=keys.filter(function(k){return CARDS[k].r===r;}).length,n=own.filter(function(k){return CARDS[k].r===r;}).length;h+='<div class="cell" style="border-color:'+RARC[r]+'"><small>'+RAR[r].toUpperCase()+'</small><b class="rc">'+n+' / '+tot+'</b></div>';});
   h+='</div>';
   if(!own.length)h+='<div class="box" style="text-align:center;padding:24px 14px"><p class="rc" style="font-size:22px">GARAGE VIDE</p><p class="mut">Boucle un niveau ou réussis une partie presque parfaite pour gagner ta première carte.</p></div>';
-  else{h+='<div class="grid2">';own.forEach(function(k){var c=CARDS[k];h+='<button class="card" data-act="card" data-k="'+esc(k)+'" style="border-color:'+RARC[c.r]+'"><img alt="" loading="lazy" src="'+PHOTOS[k].s+'"><div><span style="font-size:12px;font-weight:700;color:'+RARC[c.r]+'">'+RAR[c.r]+'</span><br><b style="font-size:14px">'+esc(k)+'</b></div></button>';});h+='</div>';}
+  else{h+='<div class="grid2">';own.forEach(function(k){var c=CARDS[k];h+='<button class="card" data-act="card" data-k="'+esc(k)+'" style="position:relative;border-color:'+RARC[c.r]+'">'+(S.dup[k]>0?'<span style="position:absolute;top:8px;right:8px;background:#C8F53C;color:#14161D;font-weight:800;font-size:12px;border-radius:999px;padding:3px 8px">×'+(S.dup[k]+1)+'</span>':'')+'<img alt="" loading="lazy" src="'+PHOTOS[k].s+'"><div><span style="font-size:12px;font-weight:700;color:'+RARC[c.r]+'">'+RAR[c.r]+'</span><br><b style="font-size:14px">'+esc(k)+'</b></div></button>';});h+='</div>';}
   show(h+navBar("garage"));
 }
 function cardView(k){
@@ -700,7 +704,23 @@ function cardView(k){
   function cell(l,v,col){return '<div class="box"><p class="mut" style="font-size:12px">'+l+'</p><p class="rc" style="font-size:20px;letter-spacing:0'+(col?";color:"+col:"")+'">'+esc(v)+'</p></div>';}
   show('<div class="row sb"><button class="ghost" data-act="'+(G&&G.end?(G.end.daily?"home":"bilan"):"garage")+'">← '+(G&&G.end?"Retour":"Garage")+'</button><span class="mut">'+(PAYS[car.c]||"")+'</span></div><div class="photo" style="height:min(44vh,300px)"><img alt="'+esc(k)+'" src="'+p.s+'"><span style="left:10px;top:10px;background:'+RARC[c.r]+';color:#0B0C10;font-weight:700">'+RAR[c.r]+'</span></div>'+
   '<div><h1 class="rc" style="font-size:32px">'+esc(k)+'</h1>'+(c.t?'<p class="mut">'+esc(c.t)+'</p>':'')+'</div><div class="grid2">'+(c.y?cell(/\d{4}\s*–/.test(c.y)?"Production":"Lancement",c.y):"")+cell("Pays",PAYS[car.c]||"—")+(c.n?cell("Exemplaires",c.n,"#FFB020"):"")+'</div>'+(c.w?'<p class="mut" style="font-size:12px">Chiffres : Wikipédia</p>':'')+
-  '<p class="mut" style="font-size:12px">Photo : '+esc(p.a||"voir la page")+' · '+esc(p.l)+' · Wikimedia Commons</p><p class="fb" id="fb" role="status"></p>');
+  '<p class="mut" style="font-size:12px">Photo : '+esc(p.a||"voir la page")+' · '+esc(p.l)+' · Wikimedia Commons</p>'+(S.dup[k]>0&&!(G&&G.end)?'<div class="box" style="padding:14px"><b style="font-size:15px">Tu as cette carte en '+(S.dup[k]>1?(S.dup[k]+1)+' exemplaires':'double')+'</b><p class="mut" style="font-size:13px;line-height:1.45;margin:6px 0 0">Garde le double pour l\'échanger avec un copain, ou revends-le tout de suite.</p></div><button class="go" data-act="sell" data-k="'+esc(k)+'"><b class="rc" style="font-size:22px">REVENDRE · +'+REV[c.r]+' ch</b></button><button class="ghost" disabled style="opacity:.55;min-height:48px">Échanger avec un copain · bientôt</button>':'')+'<p class="fb" id="fb" role="status"></p>');
+}
+/* ---------- Boutique : 4 cartes par semaine, payées en chevaux (gagnés en jouant, jamais achetés) ---------- */
+var PRIX=[50,150,500],REV=[10,30,100];
+function shopCards(){
+  var w=weekId();if(S.shop&&S.shop.w===w&&S.shop.k&&S.shop.k.length)return S.shop.k.filter(function(k){return CARDS[k]&&PHOTOS[k];});
+  var seed=0,str=w+"|"+(S.fb.uid||S.fb.dev||S.name);for(var i=0;i<str.length;i++)seed=(seed*31+str.charCodeAt(i))>>>0;
+  function rnd(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;}
+  var free=Object.keys(CARDS).filter(function(k){return PHOTOS[k]&&S.cards.indexOf(k)<0;}).sort(),out=[];
+  [[2,1],[1,2],[0,1]].forEach(function(x){var l=free.filter(function(k){return CARDS[k].r===x[0];});for(var j=0;j<x[1]&&l.length;j++)out.push(l.splice(Math.floor(rnd()*l.length),1)[0]);});
+  S.shop={w:w,k:out};save();return out;
+}
+function shop(){
+  stop();var ks=shopCards(),h='<button class="ghost" data-act="garage" style="text-align:left">← Mon garage</button><h1 class="rc" style="font-size:34px">LA <span class="lime">BOUTIQUE</span></h1><div style="border:1px solid #C8F53C;border-radius:14px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center"><span class="mut" style="font-size:12px;letter-spacing:1px">MES CHEVAUX</span><b class="rc lime" style="font-size:26px">'+fr(S.ch)+' ch</b></div><p class="mut" style="font-size:13px;line-height:1.45">'+(ks.length?ks.length+' carte'+(ks.length>1?'s proposées, renouvelées':' proposée, renouvelée')+' chaque lundi. ':'')+'Les chevaux se gagnent en jouant : partie sans faute, 7e jour de série, podium de la semaine.</p>';
+  if(!ks.length)h+='<div class="box" style="text-align:center;padding:24px 14px"><p class="rc" style="font-size:22px">RIEN À VENDRE</p><p class="mut">Tu as déjà toutes les cartes. Chapeau.</p></div>';
+  ks.forEach(function(k){var c=CARDS[k],pr=PRIX[c.r],has=S.cards.indexOf(k)>=0,ok=!has&&S.ch>=pr;h+='<div style="display:flex;gap:12px;align-items:center;border:1px solid '+RARC[c.r]+';border-radius:16px;padding:8px"><img alt="" src="'+PHOTOS[k].s+'" style="width:96px;height:72px;object-fit:cover;border-radius:10px"><div style="flex:1;min-width:0"><span style="font-size:12px;font-weight:700;color:'+RARC[c.r]+'">'+RAR[c.r]+'</span><br><b style="font-size:14px">'+esc(k)+'</b></div>'+(has?'<span class="lime" style="font-weight:700;font-size:13px;padding:0 10px">Au garage</span>':'<button class="'+(ok?'go':'ghost')+'" data-act="buy" data-k="'+esc(k)+'"'+(ok?'':' disabled')+' aria-label="Acheter '+esc(k)+' pour '+pr+' chevaux" style="width:auto;min-height:44px;padding:0 14px;margin:0'+(ok?'':';opacity:.5')+'"><b class="rc" style="font-size:18px">'+pr+' ch</b></button>')+'</div>';});
+  show(h+'<p class="mut" style="font-size:12px;text-align:center">Classique '+PRIX[0]+' ch · Rare '+PRIX[1]+' ch · Légende '+PRIX[2]+' ch</p>'+navBar("garage"));
 }
 
 /* ---------- Classement, proposer, profil ---------- */
@@ -970,9 +990,10 @@ function weekPrize(){
     var rank=1;Object.keys(pts).forEach(function(id){if(id!==S.fb.uid&&pts[id]>mine)rank++;});
     S.wkPrize=last;
     if(rank>3){save();toast("Semaine terminée : tu finis "+rank+"e du classement.");return;}
+    var chP=[100,60,40][rank-1]||0;S.ch+=chP;
     var free=Object.keys(CARDS).filter(function(k){return S.cards.indexOf(k)<0;}),rare=free.filter(function(k){return CARDS[k].r===1;}),leg=free.filter(function(k){return CARDS[k].r===2;}),pool=rank===1&&leg.length?leg:(rare.length?rare:free);
-    if(!pool.length){S.credits+=300;save();toast("Podium de la semaine ("+rank+(rank===1?"er":"e")+") : +300 crédits !");return;}
-    var k=pool[Math.floor(Math.random()*pool.length)];S.cards.push(k);save();SAVE_DIRTY=true;toast("Podium de la semaine ("+rank+(rank===1?"er":"e")+") : tu gagnes la carte « "+k+" » !");
+    if(!pool.length){S.credits+=300;save();toast("Podium de la semaine ("+rank+(rank===1?"er":"e")+") : +300 crédits et +"+chP+" ch !");return;}
+    var k=pool[Math.floor(Math.random()*pool.length)];S.cards.push(k);save();SAVE_DIRTY=true;toast("Podium de la semaine ("+rank+(rank===1?"er":"e")+") : tu gagnes la carte « "+k+" » et +"+chP+" ch !");
     if($("app")&&!G)home();
   }).catch(function(){});
 }
@@ -1235,8 +1256,11 @@ var ACT={
   "refill-pay":function(){var pr=fullPrice(),today=dkey(new Date());if(S.credits<pr)return;S.credits-=pr;S.refN=(S.refDay===today?(S.refN||0):0)+1;S.refDay=today;S.fuel=TANK;S.fuelT=0;save();G?renderQ():home();},
   "refill-wait":function(){regen();if(S.fuel>0&&G)renderQ();else panne();},
   card:function(el){cardView(el.getAttribute("data-k"));},
+  shop:function(){shop();},
+  buy:function(el){var k=el.getAttribute("data-k"),c=CARDS[k];if(!c||S.cards.indexOf(k)>=0||shopCards().indexOf(k)<0||S.ch<PRIX[c.r])return;S.ch-=PRIX[c.r];S.cards.push(k);save();cloudSave(true);toast("« "+k+" » rejoint ton garage.");shop();},
+  sell:function(el){var k=el.getAttribute("data-k"),c=CARDS[k];if(!c||!(S.dup[k]>0))return;S.dup[k]--;if(!S.dup[k])delete S.dup[k];S.ch+=REV[c.r];save();cloudSave(true);toast("Double revendu : +"+REV[c.r]+" ch");cardView(k);},
   bilan:function(){if(G&&G.end)bilan(false);else home();},recap:function(){if(G&&G.end)recap();},
-  "daily-ok":function(el){var st=+el.getAttribute("data-st")||1,d=(st-1)%7,today=dkey(new Date());if(S.bDay===today)return home();S.bDay=today;S.streak=st;S.credits+=BONUS[d];
+  "daily-ok":function(el){var st=+el.getAttribute("data-st")||1,d=(st-1)%7,today=dkey(new Date());if(S.bDay===today)return home();S.bDay=today;S.streak=st;S.credits+=BONUS[d];if(d===6){S.ch+=30;setTimeout(function(){toast("7e jour de série : +30 ch");},600);}
     var won=null;if(d===6){var fr1=Object.keys(CARDS).filter(function(k){return S.cards.indexOf(k)<0&&PHOTOS[k];}),rare=fr1.filter(function(k){return CARDS[k].r===1;}),pool=rare.length?rare:fr1;if(pool.length){won=pool[Math.floor(Math.random()*pool.length)];S.cards.push(won);}}
     save();beep(true);if(won){G={good:0,items:[],pts:0,z:zone("all")||ZONES[0],end:{n:0,daily:true}};dailyCard(won);}else home();},
   share:function(){shareText(G&&G.share||"Viens jouer à Plein Phare !");},
@@ -1266,7 +1290,7 @@ function intro(){var el=$("intro");if(!el)return;var seen=0;try{seen=sessionStor
   var calm=window.matchMedia&&window.matchMedia("(prefers-reduced-motion:reduce)").matches;
   if(!calm){setTimeout(function(){tone(1400,900,0.05,"square",0.025);},600);setTimeout(function(){tone(1500,1000,0.05,"square",0.025);},1000);setTimeout(function(){tone(180,620,0.55,"triangle",0.05);},1090);}
   setTimeout(end,calm?1400:4000);}
-var BUILD="48";
+var BUILD="49";
 load();contentBoot();rpLoad();home();intro();setTimeout(contentSync,1500);setTimeout(cloudCheck,2500);setTimeout(weekPrize,5000);setTimeout(nnSync,7000);
 try{if(window.PPNative&&PPNative.booted&&$("app")&&$("app").innerHTML.length>50)PPNative.booted();}catch(e){}
 document.addEventListener("visibilitychange",function(){if(document.hidden)cloudSave(false);else if(!G&&Date.now()-(NET.ckAt||0)>600000){NET.ckAt=Date.now();cloudCheck();}});
