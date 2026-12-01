@@ -629,6 +629,7 @@ function pub(label,cb,inter){
 function finish(){
   stop();var n=G.items.length,before=level(),pBefore=(S.xp%LEVEL_XP)/LEVEL_XP,gain=G.cr||0,today=dkey(new Date()),bonus=0,card=null;
   S.xp+=G.pts;S.games++;
+  try{stAdd(G.items);setTimeout(stSync,1500);}catch(e){}
   wkRoll();S.wk.p+=G.pts;
   if(S.day!==today){S.day=today;S.dayGames=0;}
   S.dayGames++;if(S.dayGames>=3&&S.dayBonus!==today){S.dayBonus=today;S.credits+=50;bonus=50;}
@@ -993,10 +994,26 @@ function wipeOnline(){
   if(!online()||!S.fb.uid)return Promise.resolve();
   var tk;return fbTok().then(function(tok){tk=tok;return fbQuery(tok,{from:[{collectionId:"friendships"}],where:{fieldFilter:{field:{fieldPath:"m"},op:"ARRAY_CONTAINS",value:{stringValue:S.fb.uid}}},limit:100});})
   .then(function(fs){return Promise.all(fs.map(function(f){return jpost(fbDoc("/friendships/"+f.id),undefined,tk,"DELETE").catch(function(){});}));}).catch(function(e){if(!tk)throw e;})
-  .then(function(){var nk=S.fb.nk;return Promise.all([nk?jpost(fbDoc("/pseudos/"+nk),undefined,tk,"DELETE").catch(function(){}):0,jpost(fbDoc("/saves/"+S.fb.uid),undefined,tk,"DELETE").catch(function(){})]);})
+  .then(function(){var nk=S.fb.nk;return Promise.all([nk?jpost(fbDoc("/pseudos/"+nk),undefined,tk,"DELETE").catch(function(){}):0,jpost(fbDoc("/saves/"+S.fb.uid),undefined,tk,"DELETE").catch(function(){}),jpost(fbDoc("/stats/"+S.fb.uid),undefined,tk,"DELETE").catch(function(){})]);}).then(function(){try{localStorage.removeItem(ST_KEY);}catch(e){}})
   .then(function(){return jpost(fbDoc("/players/"+S.fb.uid),undefined,tk,"DELETE");}).then(function(){NET.top=null;NET.friends=null;S.fb.nk="";save();});
 }
 function sendMod(col,o){if(!online())return;fbTok().then(function(tok){o.uid=S.fb.uid;o.name=cleanName(S.name);o.t=new Date();return jpost(fbDoc("/"+col),fenc(o),tok);}).catch(function(){});}
+/* ---------- Statistiques anonymes par question : combien de fois posée, combien de fois réussie du premier coup ---------- */
+var ST_KEY="pleinphare-stats";
+function stHash(s){var h=5381;for(var i=0;i<s.length;i++)h=((h*33)^s.charCodeAt(i))>>>0;return h.toString(36);}
+function stKey(it){return it.type==="qcm"?"q"+stHash(it.q.q):it.rp?it.rp.p.id:"p"+stHash(it.car.n)+(it.zoom?"z":"");}
+function stLoad(){try{var o=JSON.parse(localStorage.getItem(ST_KEY)||"{}");if(o&&o.d&&typeof o.d==="object")return o;}catch(e){}return{d:{},m:0};}
+function stSave(o){try{localStorage.setItem(ST_KEY,JSON.stringify(o));}catch(e){}}
+function stAdd(items){var o=stLoad();items.forEach(function(it){if(!it||!it.done)return;try{var k=stKey(it),v=o.d[k]||[0,0,0];v[0]++;if(it.first)v[1]++;v[2]+=(it.list&&it.list.length)||0;o.d[k]=v;}catch(e){}});stSave(o);}
+function stSync(){
+  if(!online()||!S.fb.uid||NET.stBusy)return;NET.stBusy=true;var tk,o=stLoad(),u=fbDoc("/stats/"+S.fb.uid);
+  fbTok().then(function(tok){tk=tok;if(o.m)return null;
+    // premier envoi depuis ce téléphone : on additionne ce qui existe déjà en ligne (réinstallation, changement de téléphone)
+    return jpost(u,undefined,tk,"GET").then(function(doc){var r={};try{r=JSON.parse(fdec(doc).d||"{}");}catch(e){}
+      for(var k in r){var a=r[k],b=o.d[k]||[0,0,0];if(a&&a.length===3)o.d[k]=[a[0]+b[0],a[1]+b[1],a[2]+b[2]];}},function(e){if(e.status!==404)throw e;}).then(function(){o.m=1;stSave(o);});
+  }).then(function(){var n=0;for(var k in o.d)n+=o.d[k][0];return jpost(u,fenc({d:JSON.stringify(o.d),n:n,t:new Date()}),tk,"PATCH");})
+  .catch(function(){}).then(function(){NET.stBusy=false;});
+}
 /* ---------- Défis entre copains : même partie, scores cachés jusqu'à la fin ---------- */
 var DEFI_H=24,PODIUM=[60,30,15];
 function defiCode(){var al="23456789ABCDEFGHJKLMNPQRSTUVWXYZ",r="";for(var i=0;i<6;i++)r+=al[Math.floor(Math.random()*al.length)];return r;}
@@ -1063,10 +1080,12 @@ function defiDetail(){
   def.items.forEach(function(s,i){var it=defiUnpack(s),t=it?(it.type==="qcm"?it.q.q:"Photo mystère : "+it.car.n):"Question "+(i+1);h+='<div style="padding:10px 14px;border-bottom:1px solid #262A36"><p style="font-size:14px;font-weight:600">'+(i+1)+'. '+esc(t)+'</p><p class="mut" style="font-size:13px">'+def.scores.map(function(p){return esc(cleanName(p.name))+" : "+((p.d||[])[i]||0);}).join(" · ")+'</p></div>';});
   show(h+'</div>');
 }
+function defiFriend(def){var by=def&&def.by;if(!by||by===S.fb.uid||!online()||!S.fb.uid)return;
+  fbTok().then(function(tok){var pair=[S.fb.uid,by].sort();return jpost(fbDoc("/friendships/"+pair[0]+"_"+pair[1]),fenc({m:pair,t:new Date()}),tok,"PATCH");}).then(function(){NET.friends=null;},function(){});}
 function defiPlay(){
   var def=NET.defi,d=def&&myDefi(def.id);if(!def||d.played||d.started||Date.now()>=def.endMs)return;
   var items=def.items.map(defiUnpack);if(items.some(function(x){return !x;}))return toast("Ce défi utilise des questions d'une version plus récente : mets le jeu à jour.");
-  d.started=true;save();regen();G={z:{k:def.zone||"all",n:def.zname||"Défi"},items:items,i:0,pts:0,good:0,cr:0,shields:0,defi:def.id,modeBack:S.mode};S.mode=def.mode||S.mode;
+  d.started=true;save();defiFriend(def);regen();G={z:{k:def.zone||"all",n:def.zname||"Défi"},items:items,i:0,pts:0,good:0,cr:0,shields:0,defi:def.id,modeBack:S.mode};S.mode=def.mode||S.mode;
   if(S.fuel<=0)return panne();
   tone(70,260,0.45,"sawtooth",0.04);renderQ();
 }
@@ -1189,7 +1208,7 @@ var ACT={
   "g-save":function(el){el.textContent="Sauvegarde…";cloudSave(true).then(function(ok){if(ok)profil();else el.textContent="Échec, réessaie";});},
   "g-out":function(el){if(!el.getAttribute("data-sure")){el.setAttribute("data-sure","1");el.textContent="Confirmer";if($("gfb")){$("gfb").style.color="#B4B9C6";$("gfb").textContent="Ta progression reste sauvegardée sur ton compte Google. Ce téléphone repartira de zéro.";}return;}
     el.textContent="…";cloudSave(true).then(function(ok){if(!ok){el.textContent="Se déconnecter";el.removeAttribute("data-sure");if($("gfb")){$("gfb").style.color="#FF7A6B";$("gfb").textContent="Sauvegarde impossible pour l'instant : déconnexion annulée.";}return;}
-      try{window.PPNative.googleSignOut();}catch(e){}try{localStorage.removeItem("pleinphare2");sessionStorage.removeItem("ppIntro");}catch(e){}location.reload();});},
+      try{window.PPNative.googleSignOut();}catch(e){}try{localStorage.removeItem("pleinphare2");localStorage.removeItem(ST_KEY);sessionStorage.removeItem("ppIntro");}catch(e){}location.reload();});},
   "cp-yes":function(el){var m=el.getAttribute("data-m"),R=m==="found"?NET.found:NET.conflict;if(!R)return home();
     function go(){cloudApply(R.sv,R.auth);NET.found=null;NET.conflict=null;home();syncMe();}
     if(m==="found"&&S.fb.uid&&S.fb.uid!==R.auth.uid){el.querySelector("b").textContent="UN INSTANT…";within(wipeOnline().catch(function(){}),6000).then(go);}else go();},
@@ -1227,7 +1246,7 @@ var ACT={
   "nn-no":function(){S.nn=0;save();nnSync();home();},
   privacy:function(){try{window.PPNative.showPrivacyOptions();}catch(e){}},
   reset:function(el){if(el.getAttribute("data-sure")){if(el.getAttribute("data-busy"))return;el.setAttribute("data-busy","1");el.querySelector(".v").textContent="Suppression…";
-    var done=function(){try{window.PPNative&&window.PPNative.googleSignOut&&window.PPNative.googleSignOut();}catch(e){}try{localStorage.removeItem("pleinphare2");sessionStorage.removeItem("ppIntro");}catch(e){}location.reload();};
+    var done=function(){try{window.PPNative&&window.PPNative.googleSignOut&&window.PPNative.googleSignOut();}catch(e){}try{localStorage.removeItem("pleinphare2");localStorage.removeItem(ST_KEY);sessionStorage.removeItem("ppIntro");}catch(e){}location.reload();};
     var bye=function(){return online()&&S.fb.uid?fbTok().then(function(tok){return jpost("https://identitytoolkit.googleapis.com/v1/accounts:delete?key="+FB.key,{idToken:tok});}).catch(function(){}):0;};
     within(wipeOnline().catch(function(){}).then(bye),9000).then(done,done);return;}el.setAttribute("data-sure","1");el.querySelector(".v").textContent="Toucher encore pour confirmer";},
   "prop-send":function(){var q=$("pq").value.trim(),a=[$("p0").value.trim(),$("p1").value.trim(),$("p2").value.trim(),$("p3").value.trim()],fb=$("fb");
@@ -1246,7 +1265,7 @@ function intro(){var el=$("intro");if(!el)return;var seen=0;try{seen=sessionStor
   var calm=window.matchMedia&&window.matchMedia("(prefers-reduced-motion:reduce)").matches;
   if(!calm){setTimeout(function(){tone(1400,900,0.05,"square",0.025);},600);setTimeout(function(){tone(1500,1000,0.05,"square",0.025);},1000);setTimeout(function(){tone(180,620,0.55,"triangle",0.05);},1090);}
   setTimeout(end,calm?1400:4000);}
-var BUILD="43";
+var BUILD="44";
 load();contentBoot();rpLoad();home();intro();setTimeout(contentSync,1500);setTimeout(cloudCheck,2500);setTimeout(weekPrize,5000);setTimeout(nnSync,7000);
 try{if(window.PPNative&&PPNative.booted&&$("app")&&$("app").innerHTML.length>50)PPNative.booted();}catch(e){}
 document.addEventListener("visibilitychange",function(){if(document.hidden)cloudSave(false);else if(!G&&Date.now()-(NET.ckAt||0)>600000){NET.ckAt=Date.now();cloudCheck();}});
