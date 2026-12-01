@@ -1,188 +1,1168 @@
 {
- "v": 2,
- "add": [
-  {
-   "c": "FR",
-   "t": "LO",
-   "d": 2,
-   "q": "En quelle année la limite est-elle passée de 90 à 80 km/h sur les routes à double sens sans séparateur central ?",
-   "a": [
-    "2018",
-    "2015",
-    "2020",
-    "2012"
-   ],
-   "e": "La mesure s'applique depuis le 1er juillet 2018 ; certains départements sont ensuite revenus à 90 km/h."
-  },
-  {
-   "c": "FR",
-   "t": "LO",
-   "d": 1,
-   "q": "Quelle vignette Crit'Air reçoit une voiture 100 % électrique ?",
-   "a": [
-    "Crit'Air 0 (verte)",
-    "Crit'Air 1 (violette)",
-    "Crit'Air 2 (jaune)",
-    "Aucune vignette"
-   ],
-   "e": "La vignette verte est réservée aux véhicules électriques et à hydrogène."
-  },
-  {
-   "c": "FR",
-   "t": "LO",
-   "d": 3,
-   "q": "En quelle année la ceinture de sécurité est-elle devenue obligatoire à l'avant, hors agglomération, en France ?",
-   "a": [
-    "1973",
-    "1968",
-    "1979",
-    "1985"
-   ],
-   "e": "L'obligation date du 1er juillet 1973 ; elle a été étendue aux places arrière en 1990."
-  },
-  {
-   "c": "XX",
-   "t": "TE",
-   "d": 2,
-   "q": "Quel constructeur a inventé la ceinture de sécurité à trois points, en 1959 ?",
-   "a": [
-    "Volvo",
-    "Saab",
-    "Mercedes-Benz",
-    "Ford"
-   ],
-   "e": "L'ingénieur Nils Bohlin l'a mise au point, et Volvo a laissé le brevet libre d'utilisation."
-  },
-  {
-   "c": "DE",
-   "t": "TE",
-   "d": 1,
-   "q": "Chez Audi, que désigne le mot « quattro » ?",
-   "a": [
-    "La transmission intégrale",
-    "Un moteur quatre cylindres",
-    "Une boîte à quatre rapports",
-    "Une finition quatre places"
-   ],
-   "e": "Le nom vient de l'Audi Quattro de 1980, qui a imposé les quatre roues motrices en rallye."
-  },
-  {
-   "c": "IT",
-   "t": "TE",
-   "d": 1,
-   "q": "Abarth est le préparateur historique de quelle marque ?",
-   "a": [
-    "Fiat",
-    "Alfa Romeo",
-    "Lancia",
-    "Ferrari"
-   ],
-   "e": "Son emblème est un scorpion, le signe astrologique de son fondateur Carlo Abarth."
-  },
-  {
-   "c": "JP",
-   "t": "HI",
-   "d": 2,
-   "q": "Quelle voiture, lancée en 1997, est la première hybride produite en grande série ?",
-   "a": [
-    "Toyota Prius",
-    "Honda Insight",
-    "Nissan Leaf",
-    "Lexus RX"
-   ],
-   "e": "Elle a d'abord été vendue au Japon, avant d'arriver en Europe en 2000."
-  },
-  {
-   "c": "US",
-   "t": "HI",
-   "d": 2,
-   "q": "Quel a été le tout premier modèle commercialisé par Tesla, en 2008 ?",
-   "a": [
-    "Roadster",
-    "Model S",
-    "Model 3",
-    "Model X"
-   ],
-   "e": "Ce petit cabriolet électrique reposait sur une base de Lotus Elise."
-  },
-  {
-   "c": "FR",
-   "t": "HI",
-   "d": 2,
-   "q": "Quel modèle Renault, lancé en 1984, a popularisé le monospace en Europe ?",
-   "a": [
-    "Espace",
-    "Scénic",
-    "Twingo",
-    "Nevada"
-   ],
-   "e": "Le projet avait été conçu par Matra, qui le fabriquait à Romorantin."
-  },
-  {
-   "c": "FR",
-   "t": "HI",
-   "d": 2,
-   "q": "En quelle année la Renault 4 a-t-elle été lancée ?",
-   "a": [
-    "1961",
-    "1955",
-    "1968",
-    "1972"
-   ],
-   "e": "La « 4L » a été produite à plus de 8 millions d'exemplaires jusqu'au début des années 1990."
-  },
-  {
-   "c": "FR",
-   "t": "SP",
-   "d": 1,
-   "q": "Quel pilote français a été quatre fois champion du monde de Formule 1 ?",
-   "a": [
-    "Alain Prost",
-    "Jean Alesi",
-    "René Arnoux",
-    "Jacques Laffite"
-   ],
-   "e": "Il a été titré en 1985, 1986, 1989 et 1993."
-  },
-  {
-   "c": "US",
-   "t": "JV",
-   "d": 2,
-   "q": "Quel éditeur publie la série Need for Speed ?",
-   "a": [
-    "Electronic Arts",
-    "Ubisoft",
-    "Activision",
-    "Codemasters"
-   ],
-   "e": "Le premier jeu de la série est sorti en 1994."
-  },
-  {
-   "c": "IT",
-   "t": "HI",
-   "d": 1,
-   "q": "Dans quelle ville italienne se trouve le siège de Ferrari ?",
-   "a": [
-    "Maranello",
-    "Modène",
-    "Turin",
-    "Milan"
-   ],
-   "e": "La piste d'essais voisine se trouve à Fiorano."
-  },
-  {
-   "c": "FR",
-   "t": "TE",
-   "d": 1,
-   "q": "Que signifient les lettres R.S. sur une Renault sportive ?",
-   "a": [
-    "Renault Sport",
-    "Racing Série",
-    "Rallye Spécial",
-    "Route et Sport"
-   ],
-   "e": "On les retrouvait sur les Clio et Mégane les plus puissantes."
-  }
- ],
- "del": []
+"v": 3,
+"add": [
+{
+"c": "FR",
+"t": "LO",
+"d": 2,
+"q": "En quelle année la limite est-elle passée de 90 à 80 km/h sur les routes à double sens sans séparateur central ?",
+"a": [
+"2018",
+"2015",
+"2020",
+"2012"
+],
+"e": "La mesure s'applique depuis le 1er juillet 2018 ; certains départements sont ensuite revenus à 90 km/h."
+},
+{
+"c": "FR",
+"t": "LO",
+"d": 1,
+"q": "Quelle vignette Crit'Air reçoit une voiture 100 % électrique ?",
+"a": [
+"Crit'Air 0 (verte)",
+"Crit'Air 1 (violette)",
+"Crit'Air 2 (jaune)",
+"Aucune vignette"
+],
+"e": "La vignette verte est réservée aux véhicules électriques et à hydrogène."
+},
+{
+"c": "FR",
+"t": "LO",
+"d": 3,
+"q": "En quelle année la ceinture de sécurité est-elle devenue obligatoire à l'avant, hors agglomération, en France ?",
+"a": [
+"1973",
+"1968",
+"1979",
+"1985"
+],
+"e": "L'obligation date du 1er juillet 1973 ; elle a été étendue aux places arrière en 1990."
+},
+{
+"c": "XX",
+"t": "TE",
+"d": 2,
+"q": "Quel constructeur a inventé la ceinture de sécurité à trois points, en 1959 ?",
+"a": [
+"Volvo",
+"Saab",
+"Mercedes-Benz",
+"Ford"
+],
+"e": "L'ingénieur Nils Bohlin l'a mise au point, et Volvo a laissé le brevet libre d'utilisation."
+},
+{
+"c": "DE",
+"t": "TE",
+"d": 1,
+"q": "Chez Audi, que désigne le mot « quattro » ?",
+"a": [
+"La transmission intégrale",
+"Un moteur quatre cylindres",
+"Une boîte à quatre rapports",
+"Une finition quatre places"
+],
+"e": "Le nom vient de l'Audi Quattro de 1980, qui a imposé les quatre roues motrices en rallye."
+},
+{
+"c": "IT",
+"t": "TE",
+"d": 1,
+"q": "Abarth est le préparateur historique de quelle marque ?",
+"a": [
+"Fiat",
+"Alfa Romeo",
+"Lancia",
+"Ferrari"
+],
+"e": "Son emblème est un scorpion, le signe astrologique de son fondateur Carlo Abarth."
+},
+{
+"c": "JP",
+"t": "HI",
+"d": 2,
+"q": "Quelle voiture, lancée en 1997, est la première hybride produite en grande série ?",
+"a": [
+"Toyota Prius",
+"Honda Insight",
+"Nissan Leaf",
+"Lexus RX"
+],
+"e": "Elle a d'abord été vendue au Japon, avant d'arriver en Europe en 2000."
+},
+{
+"c": "US",
+"t": "HI",
+"d": 2,
+"q": "Quel a été le tout premier modèle commercialisé par Tesla, en 2008 ?",
+"a": [
+"Roadster",
+"Model S",
+"Model 3",
+"Model X"
+],
+"e": "Ce petit cabriolet électrique reposait sur une base de Lotus Elise."
+},
+{
+"c": "FR",
+"t": "HI",
+"d": 2,
+"q": "Quel modèle Renault, lancé en 1984, a popularisé le monospace en Europe ?",
+"a": [
+"Espace",
+"Scénic",
+"Twingo",
+"Nevada"
+],
+"e": "Le projet avait été conçu par Matra, qui le fabriquait à Romorantin."
+},
+{
+"c": "FR",
+"t": "HI",
+"d": 2,
+"q": "En quelle année la Renault 4 a-t-elle été lancée ?",
+"a": [
+"1961",
+"1955",
+"1968",
+"1972"
+],
+"e": "La « 4L » a été produite à plus de 8 millions d'exemplaires jusqu'au début des années 1990."
+},
+{
+"c": "FR",
+"t": "SP",
+"d": 1,
+"q": "Quel pilote français a été quatre fois champion du monde de Formule 1 ?",
+"a": [
+"Alain Prost",
+"Jean Alesi",
+"René Arnoux",
+"Jacques Laffite"
+],
+"e": "Il a été titré en 1985, 1986, 1989 et 1993."
+},
+{
+"c": "US",
+"t": "JV",
+"d": 2,
+"q": "Quel éditeur publie la série Need for Speed ?",
+"a": [
+"Electronic Arts",
+"Ubisoft",
+"Activision",
+"Codemasters"
+],
+"e": "Le premier jeu de la série est sorti en 1994."
+},
+{
+"c": "IT",
+"t": "HI",
+"d": 1,
+"q": "Dans quelle ville italienne se trouve le siège de Ferrari ?",
+"a": [
+"Maranello",
+"Modène",
+"Turin",
+"Milan"
+],
+"e": "La piste d'essais voisine se trouve à Fiorano."
+},
+{
+"c": "FR",
+"t": "TE",
+"d": 1,
+"q": "Que signifient les lettres R.S. sur une Renault sportive ?",
+"a": [
+"Renault Sport",
+"Racing Série",
+"Rallye Spécial",
+"Route et Sport"
+],
+"e": "On les retrouvait sur les Clio et Mégane les plus puissantes."
+},
+{
+"c": "DE",
+"t": "HI",
+"d": 2,
+"q": "Qui a conçu la Volkswagen Coccinelle ?",
+"a": [
+"Ferdinand Porsche",
+"Karl Benz",
+"Gottlieb Daimler",
+"August Horch"
+],
+"e": "Le prototype date de la seconde moitié des années 1930.",
+"on": "2026-12-02"
+},
+{
+"c": "FR",
+"t": "HI",
+"d": 2,
+"q": "Quelle Peugeot a été élue Voiture de l'année 1969 ?",
+"a": [
+"Peugeot 504",
+"Peugeot 204",
+"Peugeot 404",
+"Peugeot 304"
+],
+"e": "La 504, dessinée par Pininfarina, a aussi fait une longue carrière en Afrique.",
+"on": "2026-12-02"
+},
+{
+"c": "XX",
+"t": "TE",
+"d": 2,
+"q": "Quelle pièce recharge la batterie quand le moteur tourne ?",
+"a": [
+"L'alternateur",
+"Le démarreur",
+"La bobine",
+"Le régulateur de vitesse"
+],
+"e": "Il est entraîné par une courroie.",
+"on": "2026-12-02"
+},
+{
+"c": "XX",
+"t": "HI",
+"d": 2,
+"q": "De quel pays vient la marque Seat ?",
+"a": [
+"Espagne",
+"Portugal",
+"Italie",
+"Argentine"
+],
+"e": "Elle a été fondée en 1950 et appartient au groupe Volkswagen.",
+"on": "2026-12-02"
+},
+{
+"c": "US",
+"t": "JV",
+"d": 3,
+"q": "Comment s'appelle la voiture parlante de la série « K 2000 » ?",
+"a": [
+"KITT",
+"KARR 2",
+"HAL",
+"Max"
+],
+"e": "C'est une Pontiac Firebird Trans Am.",
+"on": "2026-12-02"
+},
+{
+"c": "XX",
+"t": "TE",
+"d": 2,
+"q": "Sur quelles roues une « propulsion » transmet-elle la puissance ?",
+"a": [
+"Les roues arrière",
+"Les roues avant",
+"Les quatre roues",
+"Une seule roue"
+],
+"e": "À l'inverse, une traction entraîne les roues avant.",
+"on": "2026-12-02"
+},
+{
+"c": "JP",
+"t": "HI",
+"d": 2,
+"q": "Quelle voiture est la plus vendue de l'histoire ?",
+"a": [
+"Toyota Corolla",
+"Volkswagen Golf",
+"Ford F-150",
+"Volkswagen Coccinelle"
+],
+"e": "Plus de 50 millions d'exemplaires depuis 1966.",
+"on": "2026-12-02"
+},
+{
+"c": "FR",
+"t": "JV",
+"d": 2,
+"q": "Quelle voiture conduit sœur Clotilde dans « Le Gendarme de Saint-Tropez » ?",
+"a": [
+"Citroën 2CV",
+"Renault 4",
+"Citroën Méhari",
+"Peugeot 403"
+],
+"e": "La religieuse la pilote à tombeau ouvert sur les routes du Var.",
+"on": "2026-12-03"
+},
+{
+"c": "IT",
+"t": "SP",
+"d": 2,
+"q": "Quelle écurie est présente en Formule 1 depuis la première saison, en 1950 ?",
+"a": [
+"Ferrari",
+"McLaren",
+"Williams",
+"Mercedes"
+],
+"e": "C'est la seule à avoir disputé toutes les saisons.",
+"on": "2026-12-03"
+},
+{
+"c": "FR",
+"t": "SP",
+"d": 3,
+"q": "Quelle marque française a gagné les 24 Heures du Mans 1972, 1973 et 1974 ?",
+"a": [
+"Matra",
+"Alpine",
+"Peugeot",
+"Ligier"
+],
+"e": "Henri Pescarolo était au volant lors des trois victoires.",
+"on": "2026-12-03"
+},
+{
+"c": "FR",
+"t": "LO",
+"d": 2,
+"q": "Que doit-on avoir à bord en plus du triangle de présignalisation ?",
+"a": [
+"Un gilet de haute visibilité",
+"Un extincteur",
+"Une trousse de secours",
+"Une roue de secours"
+],
+"e": "Il doit être accessible sans sortir du véhicule.",
+"on": "2026-12-03"
+},
+{
+"c": "XX",
+"t": "SP",
+"d": 2,
+"q": "De quel pays le pilote Ayrton Senna était-il originaire ?",
+"a": [
+"Brésil",
+"Argentine",
+"Portugal",
+"Espagne"
+],
+"e": "Il a été trois fois champion du monde.",
+"on": "2026-12-03"
+},
+{
+"c": "XX",
+"t": "TE",
+"d": 2,
+"q": "À quoi sert le pot catalytique ?",
+"a": [
+"À réduire les gaz polluants",
+"À diminuer le bruit",
+"À refroidir les gaz",
+"À augmenter la puissance"
+],
+"e": "Il transforme notamment le monoxyde de carbone et les oxydes d'azote.",
+"on": "2026-12-03"
+},
+{
+"c": "UK",
+"t": "SP",
+"d": 2,
+"q": "Quel pilote britannique a égalé le record de sept titres de F1 ?",
+"a": [
+"Lewis Hamilton",
+"Jenson Button",
+"Nigel Mansell",
+"Damon Hill"
+],
+"e": "Son septième titre date de 2020.",
+"on": "2026-12-03"
+},
+{
+"c": "FR",
+"t": "LO",
+"d": 2,
+"q": "Quelle forme ont les panneaux de danger ?",
+"a": [
+"Triangulaire",
+"Ronde",
+"Carrée",
+"Octogonale"
+],
+"e": "Un triangle à bord rouge, pointe en haut.",
+"on": "2026-12-03"
+},
+{
+"c": "XX",
+"t": "TE",
+"d": 2,
+"q": "À quoi sert l'AdBlue ?",
+"a": [
+"À réduire les oxydes d'azote des diesels",
+"À nettoyer les injecteurs",
+"À lubrifier le turbo",
+"À augmenter l'indice d'octane"
+],
+"e": "C'est une solution d'urée injectée dans l'échappement.",
+"on": "2026-12-03"
+},
+{
+"c": "XX",
+"t": "TE",
+"d": 2,
+"q": "Quel liquide circule dans le circuit de freinage ?",
+"a": [
+"Du liquide de frein",
+"De l'huile moteur",
+"De l'eau distillée",
+"Du liquide de refroidissement"
+],
+"e": "Il absorbe l'humidité et doit être remplacé régulièrement.",
+"on": "2026-12-03"
+},
+{
+"c": "FR",
+"t": "SP",
+"d": 2,
+"q": "Quel Français a été huit fois champion du monde des rallyes ?",
+"a": [
+"Sébastien Ogier",
+"Didier Auriol",
+"Michèle Mouton",
+"François Delecour"
+],
+"e": "Ses titres s'étalent de 2013 à 2021.",
+"on": "2026-12-04"
+},
+{
+"c": "FR",
+"t": "HI",
+"d": 2,
+"q": "Quelle marque a racheté Citroën en 1976 pour former le groupe PSA ?",
+"a": [
+"Peugeot",
+"Renault",
+"Fiat",
+"Michelin"
+],
+"e": "Peugeot prend le contrôle de Citroën, jusque-là détenue par Michelin.",
+"on": "2026-12-04"
+},
+{
+"c": "FR",
+"t": "HI",
+"d": 3,
+"q": "Quel constructeur français a fabriqué la Facel Vega ?",
+"a": [
+"Facel",
+"Panhard",
+"Talbot",
+"Delahaye"
+],
+"e": "Facel a produit ces grands coupés de luxe de 1954 à 1964.",
+"on": "2026-12-04"
+},
+{
+"c": "UK",
+"t": "HI",
+"d": 2,
+"q": "En quelle année le premier Land Rover a-t-il été présenté ?",
+"a": [
+"1948",
+"1939",
+"1955",
+"1962"
+],
+"e": "Il est dévoilé au Salon d'Amsterdam en avril 1948.",
+"on": "2026-12-05"
+},
+{
+"c": "XX",
+"t": "TE",
+"d": 1,
+"q": "Combien de temps compte le cycle d'un moteur thermique classique ?",
+"a": [
+"Quatre",
+"Deux",
+"Trois",
+"Six"
+],
+"e": "Admission, compression, combustion-détente, échappement.",
+"on": "2026-12-05"
+},
+{
+"c": "XX",
+"t": "TE",
+"d": 2,
+"q": "Que mesure-t-on en newtons-mètres (Nm) ?",
+"a": [
+"Le couple",
+"La puissance",
+"La consommation",
+"Le régime"
+],
+"e": "Le couple traduit la force de rotation du moteur.",
+"on": "2026-12-05"
+},
+{
+"c": "XX",
+"t": "TE",
+"d": 2,
+"q": "Que signifie « DCT » pour une boîte de vitesses ?",
+"a": [
+"Boîte à double embrayage",
+"Boîte à variation continue",
+"Boîte manuelle renforcée",
+"Boîte à convertisseur"
+],
+"e": "Dual Clutch Transmission : un embrayage par demi-boîte.",
+"on": "2026-12-05"
+},
+{
+"c": "XX",
+"t": "TE",
+"d": 2,
+"q": "Combien de volts délivre la batterie de démarrage d'une voiture actuelle ?",
+"a": [
+"12",
+"6",
+"24",
+"48"
+],
+"e": "Beaucoup de voitures anciennes étaient en 6 volts ; les poids lourds utilisent en général du 24 volts.",
+"on": "2026-12-05"
+},
+{
+"c": "IT",
+"t": "HI",
+"d": 2,
+"q": "Quelle Lamborghini de 1966 est souvent considérée comme la première supercar ?",
+"a": [
+"Miura",
+"Countach",
+"Espada",
+"Diablo"
+],
+"e": "Son V12 était placé en position centrale arrière, transversalement.",
+"on": "2026-12-05"
+},
+{
+"c": "XX",
+"t": "TE",
+"d": 2,
+"q": "Que récupère le freinage régénératif ?",
+"a": [
+"L'énergie du ralentissement",
+"La chaleur des disques",
+"L'air des pneus",
+"Les gaz d'échappement"
+],
+"e": "Le moteur électrique fonctionne alors en générateur.",
+"on": "2026-12-06"
+},
+{
+"c": "IT",
+"t": "HI",
+"d": 3,
+"q": "Quelle marque italienne a pour emblème un serpent et une croix ?",
+"a": [
+"Alfa Romeo",
+"Lancia",
+"Maserati",
+"Abarth"
+],
+"e": "Ce sont deux symboles de la ville de Milan.",
+"on": "2026-12-06"
+},
+{
+"c": "XX",
+"t": "SP",
+"d": 2,
+"q": "En F1, comment appelle-t-on la première place sur la grille de départ ?",
+"a": [
+"La pole position",
+"La première ligne",
+"Le pit-stop",
+"Le leader"
+],
+"e": "Elle revient au plus rapide des qualifications.",
+"on": "2026-12-06"
+},
+{
+"c": "XX",
+"t": "HI",
+"d": 2,
+"q": "De quel pays vient la marque Dacia ?",
+"a": [
+"Roumanie",
+"Bulgarie",
+"Hongrie",
+"Turquie"
+],
+"e": "Elle appartient à Renault depuis 1999.",
+"on": "2026-12-06"
+},
+{
+"c": "DE",
+"t": "HI",
+"d": 3,
+"q": "Quelle petite voiture de la RDA avait une carrosserie en Duroplast ?",
+"a": [
+"Trabant",
+"Wartburg",
+"Barkas",
+"Goggomobil"
+],
+"e": "La Trabant 601 était motorisée par un deux-temps.",
+"on": "2026-12-06"
+},
+{
+"c": "UK",
+"t": "HI",
+"d": 2,
+"q": "Quelle Jaguar de 1961 est restée célèbre pour son long capot ?",
+"a": [
+"Type E",
+"XJ6",
+"Mark 2",
+"XK120"
+],
+"e": "Elle est dévoilée au Salon de Genève en mars 1961.",
+"on": "2026-12-06"
+},
+{
+"c": "FR",
+"t": "HI",
+"d": 1,
+"q": "Quelle citadine Renault de 1972 a été l'une des premières à hayon ?",
+"a": [
+"Renault 5",
+"Renault 4",
+"Renault 12",
+"Renault 16"
+],
+"e": "La R5 a été produite à plus de 5 millions d'exemplaires.",
+"on": "2026-12-06"
+},
+{
+"c": "XX",
+"t": "HI",
+"d": 3,
+"q": "Quelle marque suédoise fabriquait aussi des avions ?",
+"a": [
+"Saab",
+"Volvo",
+"Koenigsegg",
+"Scania"
+],
+"e": "Saab signifie Svenska Aeroplan Aktiebolaget.",
+"on": "2026-12-06"
+},
+{
+"c": "JP",
+"t": "HI",
+"d": 2,
+"q": "Quel roadster Mazda de 1989 a relancé la mode des petits cabriolets ?",
+"a": [
+"MX-5",
+"RX-7",
+"MX-3",
+"323 Cabriolet"
+],
+"e": "C'est le roadster deux places le plus vendu au monde.",
+"on": "2026-12-07"
+},
+{
+"c": "XX",
+"t": "TE",
+"d": 2,
+"q": "À quoi sert un turbocompresseur ?",
+"a": [
+"À faire entrer plus d'air dans le moteur",
+"À refroidir l'huile",
+"À filtrer les particules",
+"À charger la batterie"
+],
+"e": "Il est entraîné par les gaz d'échappement.",
+"on": "2026-12-07"
+},
+{
+"c": "XX",
+"t": "TE",
+"d": 1,
+"q": "Quel organe refroidit le liquide du moteur ?",
+"a": [
+"Le radiateur",
+"L'alternateur",
+"Le carter",
+"Le démarreur"
+],
+"e": "Il est placé à l'avant pour recevoir l'air.",
+"on": "2026-12-07"
+},
+{
+"c": "XX",
+"t": "SP",
+"d": 1,
+"q": "Dans quelle principauté se court un Grand Prix de F1 en pleine ville ?",
+"a": [
+"Monaco",
+"Andorre",
+"Liechtenstein",
+"Saint-Marin"
+],
+"e": "Le premier Grand Prix de Monaco date de 1929.",
+"on": "2026-12-07"
+},
+{
+"c": "XX",
+"t": "HI",
+"d": 2,
+"q": "De quel pays vient la marque Škoda ?",
+"a": [
+"République tchèque",
+"Pologne",
+"Slovaquie",
+"Hongrie"
+],
+"e": "Son siège est à Mladá Boleslav.",
+"on": "2026-12-08"
+},
+{
+"c": "UK",
+"t": "HI",
+"d": 2,
+"q": "Quelle statuette orne le capot des Rolls-Royce ?",
+"a": [
+"Le Spirit of Ecstasy",
+"La Dame de Coventry",
+"Le Silver Ghost",
+"La Victoire de Samothrace"
+],
+"e": "Elle a été créée par Charles Sykes en 1911.",
+"on": "2026-12-08"
+},
+{
+"c": "XX",
+"t": "TE",
+"d": 3,
+"q": "Quelle architecture désigne un moteur « boxer » ?",
+"a": [
+"Des cylindres à plat opposés",
+"Des cylindres en ligne",
+"Des cylindres en étoile",
+"Un piston rotatif"
+],
+"e": "Porsche et Subaru en sont les spécialistes.",
+"on": "2026-12-08"
+},
+{
+"c": "JP",
+"t": "TE",
+"d": 3,
+"q": "Quel constructeur a longtemps défendu le moteur rotatif Wankel ?",
+"a": [
+"Mazda",
+"Honda",
+"Toyota",
+"Subaru"
+],
+"e": "Les RX-7 et RX-8 en étaient équipées.",
+"on": "2026-12-08"
+},
+{
+"c": "FR",
+"t": "LO",
+"d": 2,
+"q": "Quelle distance de sécurité minimale faut-il garder avec le véhicule devant soi ?",
+"a": [
+"Celle parcourue en 2 secondes",
+"10 mètres",
+"Une longueur de voiture",
+"Celle parcourue en 5 secondes"
+],
+"e": "Sur autoroute, cela correspond à deux traits de la bande d'arrêt d'urgence.",
+"on": "2026-12-09"
+},
+{
+"c": "XX",
+"t": "TE",
+"d": 3,
+"q": "Que signifie WLTP, la norme de mesure des consommations ?",
+"a": [
+"Worldwide Harmonised Light Vehicles Test Procedure",
+"World Low Traffic Protocol",
+"Wheel Load Test Procedure",
+"Worldwide Light Transport Plan"
+],
+"e": "Elle a remplacé le cycle NEDC en Europe à partir de 2017.",
+"on": "2026-12-09"
+},
+{
+"c": "XX",
+"t": "TE",
+"d": 2,
+"q": "Dans un moteur Diesel, qu'est-ce qui enflamme le carburant ?",
+"a": [
+"La compression de l'air",
+"Une bougie d'allumage",
+"Une flamme pilote",
+"Un arc électrique"
+],
+"e": "L'air comprimé s'échauffe assez pour que le gazole s'enflamme seul.",
+"on": "2026-12-09"
+},
+{
+"c": "XX",
+"t": "TE",
+"d": 2,
+"q": "Que désigne le sigle SUV ?",
+"a": [
+"Sport Utility Vehicle",
+"Super Urban Vehicle",
+"Special Utility Van",
+"Sport Ultra Vehicle"
+],
+"e": "Un véhicule surélevé inspiré des tout-terrains.",
+"on": "2026-12-09"
+},
+{
+"c": "XX",
+"t": "TE",
+"d": 2,
+"q": "Que désigne le « Cx » d'une voiture ?",
+"a": [
+"Son coefficient de traînée aérodynamique",
+"Sa cylindrée",
+"Son couple maximal",
+"Son centre de gravité"
+],
+"e": "Plus il est bas, mieux la voiture pénètre dans l'air.",
+"on": "2026-12-09"
+},
+{
+"c": "IT",
+"t": "HI",
+"d": 2,
+"q": "Que signifie le sigle FIAT ?",
+"a": [
+"Fabbrica Italiana Automobili Torino",
+"Fabbrica Internazionale Auto Torino",
+"Federazione Italiana Auto e Trasporti",
+"Fabbrica Italiana Auto e Trattori"
+],
+"e": "La marque a été fondée à Turin en 1899.",
+"on": "2026-12-09"
+},
+{
+"c": "JP",
+"t": "JV",
+"d": 2,
+"q": "Quel studio a créé la série de jeux Gran Turismo ?",
+"a": [
+"Polyphony Digital",
+"Turn 10",
+"Codemasters",
+"Criterion"
+],
+"e": "Le premier épisode est sorti sur PlayStation en 1997.",
+"on": "2026-12-09"
+},
+{
+"c": "DE",
+"t": "HI",
+"d": 1,
+"q": "Quel est le surnom de la Volkswagen Type 1 ?",
+"a": [
+"Coccinelle",
+"Fourmi",
+"Scarabée d'or",
+"Puce"
+],
+"e": "Elle a été produite à plus de 21 millions d'exemplaires.",
+"on": "2026-12-09"
+},
+{
+"c": "XX",
+"t": "TE",
+"d": 2,
+"q": "Sur un pneu marqué 205/55 R16, que désigne le 16 ?",
+"a": [
+"Le diamètre de la jante en pouces",
+"La largeur en centimètres",
+"L'indice de vitesse",
+"La pression conseillée"
+],
+"e": "205 est la largeur en millimètres, 55 le rapport hauteur sur largeur.",
+"on": "2026-12-10"
+},
+{
+"c": "XX",
+"t": "TE",
+"d": 2,
+"q": "Dans une voiture électrique, en quoi exprime-t-on la capacité de la batterie ?",
+"a": [
+"En kilowattheures",
+"En chevaux",
+"En ampères",
+"En litres"
+],
+"e": "Le kWh mesure l'énergie stockée.",
+"on": "2026-12-10"
+},
+{
+"c": "IT",
+"t": "HI",
+"d": 2,
+"q": "Qui a fondé Lamborghini en 1963 ?",
+"a": [
+"Ferruccio Lamborghini",
+"Enzo Ferrari",
+"Giotto Bizzarrini",
+"Nuccio Bertone"
+],
+"e": "Il fabriquait auparavant des tracteurs.",
+"on": "2026-12-10"
+},
+{
+"c": "FR",
+"t": "LO",
+"d": 2,
+"q": "De quel côté dépasse-t-on en France, en règle générale ?",
+"a": [
+"Par la gauche",
+"Par la droite",
+"Des deux côtés",
+"Par le côté le plus libre"
+],
+"e": "Le dépassement par la droite n'est admis que dans quelques cas précis.",
+"on": "2026-12-10"
+},
+{
+"c": "XX",
+"t": "SP",
+"d": 2,
+"q": "Sur quel circuit se dispute le Grand Prix de Belgique de Formule 1 ?",
+"a": [
+"Spa-Francorchamps",
+"Zolder",
+"Zandvoort",
+"Nürburgring"
+],
+"e": "Son virage le plus célèbre est le Raidillon de l'Eau Rouge.",
+"on": "2026-12-10"
+},
+{
+"c": "FR",
+"t": "HI",
+"d": 2,
+"q": "Quelle Renault a remplacé la Renault 5 en 1990 ?",
+"a": [
+"Clio",
+"Twingo",
+"Super 5",
+"Mégane"
+],
+"e": "La Clio est élue Voiture de l'année 1991.",
+"on": "2026-12-10"
+},
+{
+"c": "DE",
+"t": "SP",
+"d": 3,
+"q": "Comment surnomme-t-on la boucle nord du Nürburgring ?",
+"a": [
+"L'Enfer vert",
+"Le Toboggan",
+"La Forêt noire",
+"Le Mur"
+],
+"e": "Le surnom vient du pilote Jackie Stewart.",
+"on": "2026-12-11"
+},
+{
+"c": "US",
+"t": "HI",
+"d": 2,
+"q": "Quelle marque produit la Corvette ?",
+"a": [
+"Chevrolet",
+"Pontiac",
+"Cadillac",
+"Dodge"
+],
+"e": "La première Corvette date de 1953.",
+"on": "2026-12-11"
+},
+{
+"c": "FR",
+"t": "LO",
+"d": 1,
+"q": "Quel panneau est octogonal ?",
+"a": [
+"Le stop",
+"Le cédez-le-passage",
+"Le sens interdit",
+"L'interdiction de stationner"
+],
+"e": "Sa forme unique permet de le reconnaître même de dos.",
+"on": "2026-12-11"
+},
+{
+"c": "IT",
+"t": "HI",
+"d": 2,
+"q": "Quel objet figure sur le logo de Maserati ?",
+"a": [
+"Un trident",
+"Une couronne",
+"Une épée",
+"Une ancre"
+],
+"e": "Il s'inspire de la fontaine de Neptune à Bologne.",
+"on": "2026-12-11"
+},
+{
+"c": "FR",
+"t": "HI",
+"d": 3,
+"q": "Quelle marque française de luxe était avait pour slogan « Le pur-sang des automobiles » ?",
+"a": [
+"Bugatti",
+"Delage",
+"Hispano-Suiza",
+"Voisin"
+],
+"e": "La devise accompagnait les Bugatti des années 1920 et 1930.",
+"on": "2026-12-11"
+},
+{
+"c": "IT",
+"t": "SP",
+"d": 2,
+"q": "Quelle Lancia a remporté six titres constructeurs consécutifs en rallye ?",
+"a": [
+"Delta",
+"Stratos",
+"037",
+"Fulvia"
+],
+"e": "De 1987 à 1992.",
+"on": "2026-12-11"
+},
+{
+"c": "US",
+"t": "SP",
+"d": 2,
+"q": "Quelle course américaine se dispute sur 500 miles chaque année en mai ?",
+"a": [
+"Les 500 Miles d'Indianapolis",
+"Le Daytona 500",
+"Pikes Peak",
+"Les 12 Heures de Sebring"
+],
+"e": "Elle a lieu depuis 1911.",
+"on": "2026-12-11"
+},
+{
+"c": "DE",
+"t": "HI",
+"d": 2,
+"q": "Quelle voiture Karl Benz a-t-il brevetée en 1886 ?",
+"a": [
+"Le Patent-Motorwagen",
+"La Mercedes Simplex",
+"La Blitzen-Benz",
+"La Velo"
+],
+"e": "Ce tricycle à moteur est considéré comme la première automobile.",
+"on": "2026-12-11"
+},
+{
+"c": "US",
+"t": "HI",
+"d": 2,
+"q": "Quelle marque de 4x4 est née de la Willys MB de l'armée américaine ?",
+"a": [
+"Jeep",
+"Hummer",
+"Land Rover",
+"GMC"
+],
+"e": "La version civile CJ est lancée en 1945.",
+"on": "2026-12-12"
+},
+{
+"c": "JP",
+"t": "HI",
+"d": 2,
+"q": "Quelle marque de luxe Toyota a-t-il créée en 1989 ?",
+"a": [
+"Lexus",
+"Infiniti",
+"Acura",
+"Genesis"
+],
+"e": "Le premier modèle était la berline LS 400.",
+"on": "2026-12-12"
+},
+{
+"c": "XX",
+"t": "TE",
+"d": 1,
+"q": "Que signifie le sigle ABS ?",
+"a": [
+"Système antiblocage des roues",
+"Aide au braquage sportif",
+"Assistance au béquillage",
+"Amortissement à basse suspension"
+],
+"e": "De l'allemand Antiblockiersystem (en anglais : Anti-lock Braking System). Il évite le blocage des roues au freinage pour garder le contrôle de la direction.",
+"on": "2026-12-12"
+},
+{
+"c": "US",
+"t": "HI",
+"d": 2,
+"q": "Quelle méthode Henry Ford a-t-il généralisée en 1913 ?",
+"a": [
+"La chaîne de montage mobile",
+"Le moteur en V8",
+"La soudure par robot",
+"Le crédit automobile"
+],
+"e": "Le temps d'assemblage d'une Ford T a été divisé par huit.",
+"on": "2026-12-12"
+},
+{
+"c": "XX",
+"t": "TE",
+"d": 2,
+"q": "Quelle pièce transforme le mouvement des pistons en rotation ?",
+"a": [
+"Le vilebrequin",
+"L'arbre à cames",
+"Le volant moteur",
+"La culasse"
+],
+"e": "Les bielles relient les pistons au vilebrequin.",
+"on": "2026-12-12"
+},
+{
+"c": "UK",
+"t": "HI",
+"d": 3,
+"q": "Qui a fondé Lotus ?",
+"a": [
+"Colin Chapman",
+"Bruce McLaren",
+"Lionel Martin",
+"William Lyons"
+],
+"e": "Sa maxime : simplifier, puis ajouter de la légèreté.",
+"on": "2026-12-12"
+}
+],
+"del": []
 }
