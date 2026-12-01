@@ -560,7 +560,7 @@ function answer(i){
   var it=G.items[G.i];if(!it||it.done)return;var pick=it.list[i];if(it.out.indexOf(pick)>=0)return;
   if(pick===it.good){
     it.pts=Math.round(basePts(it)*it.mult*it.lad[Math.min(it.tries,it.lad.length-1)]);it.done=true;it.first=it.tries===0;
-    it.cr=Math.round(it.pts/20);S.credits+=it.cr;G.cr+=it.cr;save();var cn=$("crn");if(cn){cn.textContent=fr(S.credits);cn.classList.add("bump");}
+    it.cr=Math.round(it.pts/40);S.credits+=it.cr;G.cr+=it.cr;save();var cn=$("crn");if(cn){cn.textContent=fr(S.credits);cn.classList.add("bump");}
     G.pts+=it.pts;if(it.first)G.good++;beep(true);afterQ(it);return;
   }
   it.tries++;it.out.push(pick);beep(false);
@@ -635,7 +635,7 @@ function finish(){
   if(S.day!==today){S.day=today;S.dayGames=0;}
   S.dayGames++;if(S.dayGames>=3&&S.dayBonus!==today){S.dayBonus=today;S.credits+=50;bonus=50;}
   var up=level()>before;
-  if(up||G.good>=n-1){var free=Object.keys(CARDS).filter(function(k){return S.cards.indexOf(k)<0&&PHOTOS[k];});if(free.length){var bag=[];free.forEach(function(k){var w=[6,3,1][CARDS[k].r]||1;for(var i=0;i<w;i++)bag.push(k);});card=bag[Math.floor(Math.random()*bag.length)];S.cards.push(card);}}
+  if(up||G.good>=n-1){var free=Object.keys(CARDS).filter(function(k){return S.cards.indexOf(k)<0&&PHOTOS[k];});if(free.length){var bag=[];free.forEach(function(k){var w=[5,3,2][CARDS[k].r]||1;for(var i=0;i<w;i++)bag.push(k);});card=bag[Math.floor(Math.random()*bag.length)];S.cards.push(card);}}
   S.scores.push({n:S.name,p:G.pts,z:G.z.n,m:MODE_N[S.mode],d:new Date().toLocaleDateString("fr-FR")});S.scores.sort(function(a,b){return b.p-a.p;});S.scores=S.scores.slice(0,50);save();
   G.share="J'ai fait "+G.pts+" points à Plein Phare ("+G.z.n+", "+MODE_N[S.mode]+"). Tu fais mieux ?";
   G.end={n:n,up:up,gain:gain,bonus:bonus,card:card,pBefore:pBefore};NET.top=null;syncMe().then(function(){cloudSave(true);});if(G.defi){defiSubmit();if(G.modeBack){S.mode=G.modeBack;save();}}else if(G.revanche&&online()){defiCreate().then(function(id){toast("Revanche prête : partage-la avec le bouton Défier.");},function(){});}
@@ -970,7 +970,7 @@ function weekPrize(){
     var rank=1;Object.keys(pts).forEach(function(id){if(id!==S.fb.uid&&pts[id]>mine)rank++;});
     S.wkPrize=last;
     if(rank>3){save();toast("Semaine terminée : tu finis "+rank+"e du classement.");return;}
-    var free=Object.keys(CARDS).filter(function(k){return S.cards.indexOf(k)<0;}),rare=free.filter(function(k){return CARDS[k].r===1;}),pool=rare.length?rare:free;
+    var free=Object.keys(CARDS).filter(function(k){return S.cards.indexOf(k)<0;}),rare=free.filter(function(k){return CARDS[k].r===1;}),leg=free.filter(function(k){return CARDS[k].r===2;}),pool=rank===1&&leg.length?leg:(rare.length?rare:free);
     if(!pool.length){S.credits+=300;save();toast("Podium de la semaine ("+rank+(rank===1?"er":"e")+") : +300 crédits !");return;}
     var k=pool[Math.floor(Math.random()*pool.length)];S.cards.push(k);save();SAVE_DIRTY=true;toast("Podium de la semaine ("+rank+(rank===1?"er":"e")+") : tu gagnes la carte « "+k+" » !");
     if($("app")&&!G)home();
@@ -1099,7 +1099,7 @@ function defiList(){
 }
 window.__link=function(kind,code){try{if(!S.name||!S.moto)return;if(kind==="d")defiView(code);else if(kind==="a"){S.tab="fr";board("fr");addFriend(code).then(function(o){board("fr");toast(cleanName(o.name)+" est maintenant dans tes copains.");},function(e){toast(/code|joueur/i.test(e.message)?e.message:"Connexion impossible pour le moment.");});}}catch(e){}};
 function lbRow(i,p,me,v){var c=["#FFB020","#D5D9E2","#E0A070"][i-1]||"#B4B9C6";return '<div class="lb'+(me?" me":"")+'"><b class="rc" style="color:'+(me?"#C8F53C":c)+'">'+i+'</b><span>'+esc(cleanName(p.name))+(me?" · toi":"")+'</span><small>Niv. '+(p.lvl||1)+'</small><b class="rc sc">'+(v===undefined?fr(p.best||0):(v===null?"—":fr(v)))+'</b></div>';}
-var LBT={wk:'Classement de la semaine · fin dimanche à minuit<br><span style="color:#fff">Les 3 premiers gagnent une carte rare</span>',tot:"Tous les points depuis l'inscription",rec:"Classé sur la meilleure partie"};
+var LBT={wk:'Classement de la semaine · fin dimanche à minuit<br><span style="color:#fff">Le 1er gagne une carte Légende, les 2e et 3e une carte rare</span>',tot:"Tous les points depuis l'inscription",rec:"Classé sur la meilleure partie"};
 function board(tab){
   stop();if(tab)S.tab=tab;var per=S.per==="tot"||S.per==="rec"?S.per:"wk",t=S.tab==="fr"?"fr":"all",h='<h1 class="rc" style="font-size:34px">CLASSE<span class="lime">MENT</span></h1>';
   if(!online()){
@@ -1266,7 +1266,7 @@ function intro(){var el=$("intro");if(!el)return;var seen=0;try{seen=sessionStor
   var calm=window.matchMedia&&window.matchMedia("(prefers-reduced-motion:reduce)").matches;
   if(!calm){setTimeout(function(){tone(1400,900,0.05,"square",0.025);},600);setTimeout(function(){tone(1500,1000,0.05,"square",0.025);},1000);setTimeout(function(){tone(180,620,0.55,"triangle",0.05);},1090);}
   setTimeout(end,calm?1400:4000);}
-var BUILD="47";
+var BUILD="48";
 load();contentBoot();rpLoad();home();intro();setTimeout(contentSync,1500);setTimeout(cloudCheck,2500);setTimeout(weekPrize,5000);setTimeout(nnSync,7000);
 try{if(window.PPNative&&PPNative.booted&&$("app")&&$("app").innerHTML.length>50)PPNative.booted();}catch(e){}
 document.addEventListener("visibilitychange",function(){if(document.hidden)cloudSave(false);else if(!G&&Date.now()-(NET.ckAt||0)>600000){NET.ckAt=Date.now();cloudCheck();}});
