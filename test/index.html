@@ -58,9 +58,13 @@ a{color:#C8F53C}
 .anec p{font-size:13px;line-height:1.5;padding-bottom:10px}
 input[type=text],input[type=email],textarea,select{width:100%;min-height:48px;border-radius:12px;border:1px solid #5F6679;background:#14161D;color:#fff;padding:10px 12px}
 label.l{display:block;font-size:12px;font-weight:600;color:#B4B9C6;margin-bottom:6px}
-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #343846;margin:auto -14px -16px;padding:2px 0 calc(4px + 0px);position:sticky;bottom:0;z-index:5;background:#0B0C10}
-nav button{border:none;background:none;text-align:center;font-size:12px;color:#B4B9C6;min-height:48px;padding:0}
-nav button.on{color:#C8F53C;font-weight:700}
+nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;border-top:1px solid #3A3F4E;margin:auto -14px -16px;padding:6px 6px calc(6px + 0px);position:sticky;bottom:0;z-index:5;background:#171A22;box-shadow:0 -6px 18px rgba(0,0,0,.45)}
+nav button{border:none;background:none;text-align:center;font-size:12px;font-weight:600;color:#E6E8EE;min-height:54px;padding:0;border-radius:12px;white-space:nowrap}
+nav button.on{color:#0B0C10;background:#C8F53C;font-weight:800}
+nav svg{display:block;margin:0 auto 2px}
+#app[data-s=home]{gap:12px}#app[data-s=home] .spacer{display:none}
+.gz.hg{flex:1 1 84px;min-height:84px;max-height:290px;align-items:center}.gz.hg svg{height:100%;max-height:270px;width:auto;max-width:100%}
+.hst .cell{text-align:center;padding:8px 4px}.hst .cell b{white-space:nowrap}
 .list{background:#14161D;border:1px solid #343846;border-radius:14px;overflow:hidden}
 .list button,.list label{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:46px;border:none;border-bottom:1px solid #262A36;border-radius:0;background:none;padding:0 14px;font-size:14px;font-weight:400;color:#fff}
 .list span.v{font-size:13px;color:#B4B9C6}
@@ -76,7 +80,7 @@ th{color:#B4B9C6;font-weight:500;font-size:12px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 h1:focus{outline:none}
 .sheet{position:fixed;left:0;right:0;bottom:0;z-index:20;max-width:480px;margin:0 auto;background:#14161D;border-top:2px solid #C8F53C;padding:16px 14px calc(16px + 0px);display:flex;flex-direction:column;gap:10px}
-@media (max-height:700px){#app{gap:6px;padding:8px 14px 8px}.photo{height:clamp(104px,19vh,140px)}.photo.pq{height:auto;flex-basis:clamp(104px,19vh,140px);max-height:clamp(150px,30vh,210px)}.ans{gap:5px}.ans button{min-height:44px;padding:3px 12px}.go{min-height:50px}h1{font-size:30px!important;margin-top:0!important}.box{padding:8px 12px}#app>div:first-child{margin-top:0!important}nav{margin-bottom:-8px}}
+@media (max-height:700px){#app{gap:6px;padding:8px 14px 8px}.photo{height:clamp(104px,19vh,140px)}.photo.pq{height:auto;flex-basis:clamp(104px,19vh,140px);max-height:clamp(150px,30vh,210px)}.ans{gap:5px}.ans button{min-height:44px;padding:3px 12px}.go{min-height:50px}h1{font-size:30px!important;margin-top:0!important}.box{padding:8px 12px}#app>div:first-child{margin-top:0!important}nav{margin-bottom:-8px}#app[data-s=home]{gap:10px}}
 @media (max-width:340px){h1{font-size:28px!important}.objs p{font-size:12px!important}}
 .objs{display:flex;flex-direction:column;gap:6px}
 .tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:#14161D;border:1px solid #343846;border-radius:12px;padding:4px}
@@ -415,7 +419,7 @@ function beep(ok){
 var noFocus=false,lastP=0;
 var lastKey="";
 function show(h){
-  app.innerHTML=h;
+  app.removeAttribute("data-s");app.innerHTML=h;
   var key="";try{var k1=app.querySelector("h1"),k2=app.querySelector("nav button.on");key=(k1?k1.textContent:"")+"|"+(k2?k2.getAttribute("data-act"):"");}catch(e){}
   var same=key===lastKey;lastKey=key;
   try{app.classList.remove("in");}catch(e){}
@@ -443,7 +447,8 @@ function gauge(p,num,full,from){
 function gaugeBlock(p,num,full,cap,glow,from){return '<div class="gz" style="display:flex;justify-content:center;background-image:radial-gradient(circle at 50% 58%,'+(glow||"rgba(91,61,240,.45)")+' 0,transparent 62%)">'+gauge(p,num,full,from)+'</div><p class="lime" style="text-align:center;font-size:14px;font-weight:600;margin-top:-12px">'+cap+'</p>';}
 function segs(n,total,col,h){var s='<div class="segs" style="margin-top:6px;grid-template-columns:repeat('+total+',minmax(0,1fr))">';for(var i=0;i<total;i++)s+='<i aria-hidden="true" style="'+(h?"height:"+h+"px;":"")+(i<n?"background:"+col:"")+'"></i>';return s+'</div>';}
 function fuelBox(){var w=W();return '<div class="box" id="fuel" style="padding:7px 12px"><div class="row" style="font-size:12px;font-weight:600"><span style="flex:none;color:'+w.col+'">'+w.fuel+' '+w.unit(S.fuel)+'</span><div style="flex:1">'+segs(S.fuel,TANK,w.col).replace("margin-top:6px","margin-top:0")+'</div></div></div>';}
-function navBar(on){var n=[["home","Jouer"],["board","Classement"],["garage","Garage"],["profil","Profil"]],h='<div class="spacer"></div><nav>';n.forEach(function(x){h+='<button data-act="'+x[0]+'" class="'+(x[0]===on?"on":"")+'"'+(x[0]===on?' aria-current="page"':'')+'>'+x[1]+'</button>';});return h+'</nav>';}
+var NAV_IC={home:'<path d="M8 5v14l11-7z" fill="currentColor"/>',board:'<path d="M4 20V11h5v9M9.5 20V5h5v15M15 20v-6h5v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',garage:'<path d="M3 20V9l9-5 9 5v11M7 20v-7h10v7M7 16.5h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',profil:'<circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'};
+function navBar(on){var n=[["home","Jouer"],["board","Classement"],["garage","Garage"],["profil","Profil"]],h='<div class="spacer"></div><nav>';n.forEach(function(x){h+='<button data-act="'+x[0]+'" class="'+(x[0]===on?"on":"")+'"'+(x[0]===on?' aria-current="page"':'')+'><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">'+NAV_IC[x[0]]+'</svg>'+x[1]+'</button>';});return h+'</nav>';}
 
 /* ---------- Premier lancement ---------- */
 function depart(){
@@ -468,16 +473,16 @@ function home(){
   if(nnOk()&&S.nn==null&&S.games>=2)return nnAsk();
   var dd=Object.keys(S.defis||{}).filter(function(k){var d=S.defis[k];return d.end&&d.played&&!d.seen&&Date.now()>=d.end;})[0];if(dd&&online()&&!home.told){home.told=1;setTimeout(function(){toast("Un défi est terminé : va voir le classement dans l\'onglet Classement.");},600);}
   regen();var lv=level(),p=(S.xp%LEVEL_XP)/LEVEL_XP,best=S.scores.length?S.scores[0].p:0,goal=Math.min(3,S.day===dkey(new Date())?S.dayGames:0);
-  var h='<div class="row sb" style="min-height:44px"><h1 class="rc" style="font-size:22px;white-space:nowrap">PLEIN <span class="lime">PHARE</span></h1><div class="row" style="gap:6px"><span class="pill" style="white-space:nowrap" title="Crédits"><i class="dot" aria-hidden="true"></i>'+fr(S.credits)+' crédits</span></div></div>'+
-  gaugeBlock(p,lv,false,"Plus que "+fr(LEVEL_XP-S.xp%LEVEL_XP)+" points avant le niveau "+(level()+1)+" !",null,lastP)+
-  '<div class="grid3"><div class="cell"><small>SÉRIE</small><b class="rc" style="white-space:nowrap">'+(S.streak||0)+' jour'+(S.streak>1?"s":"")+'</b></div><div class="cell" style="border-color:#FFB020"><small>GARAGE</small><b class="rc" style="white-space:nowrap">'+S.cards.length+'/'+Object.keys(CARDS).length+'</b></div><div class="cell" style="border-color:#FF5C4D"><small>RECORD</small><b class="rc">'+fr(best)+'</b></div></div>'+
-  '<button class="go" data-act="start" data-z="monde"><b class="rc">DÉMARRER</b><small>'+PER_GAME+' questions · '+(newNext()?"dont "+newNext()+" nouvelle"+(newNext()>1?"s":"")+" aujourd'hui":"tout mélangé")+'</small></button>'+
+  var nn=newNext(),h='<div><h1 class="rc" style="font-size:22px;white-space:nowrap;text-align:center">PLEIN <span class="lime">PHARE</span></h1><div class="grid2" style="margin-top:6px"><span class="pill" style="justify-content:center;white-space:nowrap" title="Crédits"><i class="dot" aria-hidden="true"></i>'+fr(S.credits)+' crédits</span><span class="pill" style="justify-content:center;white-space:nowrap;border-color:#C8F53C" title="Chevaux"><i class="dot" aria-hidden="true" style="background:#C8F53C"></i><b class="lime">'+fr(S.ch)+' ch</b></span></div></div>'+
+  gaugeBlock(p,lv,false,fr(LEVEL_XP-S.xp%LEVEL_XP)+" points avant le niveau "+(level()+1),null,lastP).replace('class="gz"','class="gz hg"')+
+  '<div class="grid3 hst"><div class="cell"><small>SÉRIE</small><b class="rc">'+(S.streak||0)+' jour'+(S.streak>1?"s":"")+'</b></div><div class="cell" style="border-color:#FFB020"><small>GARAGE</small><b class="rc">'+S.cards.length+'/'+Object.keys(CARDS).length+'</b></div><div class="cell" style="border-color:#FF5C4D"><small>RECORD</small><b class="rc">'+fr(best)+'</b></div></div>'+
+  '<div class="grid2"><div class="box" style="padding:7px 12px"><p style="font-size:12px;font-weight:600;white-space:nowrap;color:'+W().col+'">'+W().fuel+' '+W().unit(S.fuel)+'</p>'+segs(S.fuel,TANK,W().col)+'</div>'+
+  '<div class="box" style="padding:7px 12px"><p style="font-size:12px;font-weight:600;white-space:nowrap;color:#29C7F5">Plein du jour '+goal+'/3</p>'+segs(goal*4,12,"#29C7F5")+'</div></div>'+
   '<div class="grid3" id="md">';
   [2,3,4].forEach(function(k){var on=S.mode===k;h+='<button class="ghost" data-act="mode" data-k="'+k+'" aria-pressed="'+on+'" style="font-size:13px;'+(on?"border:2px solid #C8F53C;background:#1D2414":"")+'">'+MODE_N[k]+'<br><small style="font-size:11px;white-space:nowrap;font-weight:500;color:'+(on?"#C8F53C":"#B4B9C6")+'">'+k+' choix · ×'+String(MULT[k]).replace(".",",")+'</small></button>';});
-  h+='</div><div class="grid2"><div class="box" style="padding:7px 12px"><p style="font-size:12px;font-weight:600;color:'+W().col+'">'+W().fuel+' '+W().unit(S.fuel)+(S.fuel<TANK?" · recharge":"")+'</p>'+segs(S.fuel,TANK,W().col)+'</div>'+
-  '<div class="box" style="padding:7px 12px"><p style="font-size:12px;font-weight:600;color:#29C7F5">Plein du jour '+goal+'/3 · +50</p>'+segs(goal*4,12,"#29C7F5")+'</div></div>'+
-  '<div class="grid2"><button data-act="themes" class="ghost" style="font-size:13px">Parties à thème</button><button data-act="proposer" class="ghost" style="font-size:13px">Proposer une question</button></div>'+navBar("home");
-  show(h);lastP=p;
+  h+='</div><button class="go" data-act="start" data-z="monde"><b class="rc">DÉMARRER</b><small>'+PER_GAME+' questions · '+(nn?nn+" nouvelle"+(nn>1?"s":""):"tout mélangé")+'</small></button>'+
+  '<div class="grid2"><button data-act="themes" class="ghost" style="font-size:13px;min-height:48px">Parties à thème</button><button data-act="proposer" class="ghost" style="font-size:13px;min-height:48px">Proposer une question</button></div>'+navBar("home");
+  show(h);app.setAttribute("data-s","home");lastP=p;
 }
 function themes(){
   var h='<div class="row"><button class="ghost" data-act="home">← Retour</button></div><div><h1 class="rc" style="font-size:34px">PARTIES À <span class="lime">THÈME</span></h1><p class="mut">Envie de ne jouer qu\'un sujet ou qu\'un pays ?</p></div><div class="grid2">';
@@ -693,7 +698,7 @@ function daily(){
 function garage(){
   stop();var keys=Object.keys(CARDS),own=keys.filter(function(k){return S.cards.indexOf(k)>=0;}).sort(function(a,b){return CARDS[b].r-CARDS[a].r||(a<b?-1:1);});
   var h='<h1 class="rc" style="font-size:34px">MON <span class="lime">GARAGE</span></h1><div style="display:flex;gap:10px;align-items:center;margin:2px 0 10px"><div style="flex:1;border:1px solid #C8F53C;border-radius:14px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center"><span class="mut" style="font-size:12px;letter-spacing:1px">MES CHEVAUX</span><b class="rc lime" style="font-size:24px;white-space:nowrap">'+fr(S.ch)+' ch</b></div><button class="go" data-act="shop" style="width:auto;min-height:52px;padding:0 14px;margin:0"><b class="rc" style="font-size:20px">BOUTIQUE</b></button></div><button class="ghost" data-act="trades" style="min-height:46px;margin-bottom:10px">Mes échanges'+(NET.trN>0?' · <b class="lime">'+NET.trN+' reçu'+(NET.trN>1?"s":"")+'</b>':'')+'</button><p class="mut">'+own.length+' carte'+(own.length>1?"s":"")+' sur '+keys.length+'. Une carte tombe à chaque niveau bouclé ou partie presque parfaite.</p><div class="grid3">';
-  [2,1,0].forEach(function(r){var tot=keys.filter(function(k){return CARDS[k].r===r;}).length,n=own.filter(function(k){return CARDS[k].r===r;}).length;h+='<div class="cell" style="border-color:'+RARC[r]+'"><small>'+RAR[r].toUpperCase()+'</small><b class="rc">'+n+' / '+tot+'</b></div>';});
+  [2,1,0].forEach(function(r){var tot=keys.filter(function(k){return CARDS[k].r===r;}).length,n=own.filter(function(k){return CARDS[k].r===r;}).length;h+='<div class="cell" style="border-color:'+RARC[r]+'"><small>'+RAR[r].toUpperCase()+'</small><b class="rc" style="white-space:nowrap">'+n+'/'+tot+'</b></div>';});
   h+='</div>';
   if(!own.length)h+='<div class="box" style="text-align:center;padding:24px 14px"><p class="rc" style="font-size:22px">GARAGE VIDE</p><p class="mut">Boucle un niveau ou réussis une partie presque parfaite pour gagner ta première carte.</p></div>';
   else{h+='<div class="grid2">';own.forEach(function(k){var c=CARDS[k];h+='<button class="card" data-act="card" data-k="'+esc(k)+'" style="position:relative;border-color:'+RARC[c.r]+'">'+(S.dup[k]>0?'<span style="position:absolute;top:8px;right:8px;background:#C8F53C;color:#14161D;font-weight:800;font-size:12px;border-radius:999px;padding:3px 8px">×'+(S.dup[k]+1)+'</span>':'')+'<img alt="" loading="lazy" src="'+PHOTOS[k].s+'"><div><span style="font-size:12px;font-weight:700;color:'+RARC[c.r]+'">'+RAR[c.r]+'</span><br><b style="font-size:14px">'+esc(k)+'</b></div></button>';});h+='</div>';}
@@ -1419,7 +1424,7 @@ function intro(){var el=$("intro");if(!el)return;var seen=0;try{seen=sessionStor
   var calm=window.matchMedia&&window.matchMedia("(prefers-reduced-motion:reduce)").matches;
   if(!calm){setTimeout(function(){tone(1400,900,0.05,"square",0.025);},600);setTimeout(function(){tone(1500,1000,0.05,"square",0.025);},1000);setTimeout(function(){tone(180,620,0.55,"triangle",0.05);},1090);}
   setTimeout(end,calm?1400:4000);}
-var BUILD="52";
+var BUILD="53";
 load();contentBoot();rpLoad();home();intro();setTimeout(contentSync,1500);setTimeout(cloudCheck,2500);setTimeout(weekPrize,5000);setTimeout(nnSync,7000);setTimeout(trBoot,4000);
 try{if(window.PPNative&&PPNative.booted&&$("app")&&$("app").innerHTML.length>50)PPNative.booted();}catch(e){}
 document.addEventListener("visibilitychange",function(){if(document.hidden)cloudSave(false);else if(!G&&Date.now()-(NET.ckAt||0)>600000){NET.ckAt=Date.now();cloudCheck();}});
