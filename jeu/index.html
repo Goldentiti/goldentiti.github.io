@@ -382,7 +382,7 @@ var WORDS={
  el:{col:"#29C7F5",fuel:"Batterie",unit:function(n){return (n*10)+" %";},e1:"BATTERIE",e2:"À PLAT",why:"Trop d'erreurs, la batterie est vide. Recharge pour finir ta partie.",half:"CHARGE RAPIDE GRATUITE",full:"Charge complète",wait:"50 % dans ",regen:"La batterie se recharge toute seule : 10 % toutes les 2 minutes.",name:"Électrique",inf:"Illimité, sans pub"}};
 
 /* ---------- État ---------- */
-var S={v:2,name:"",moto:"",tuto:false,credits:0,xp:0,mode:3,pace:2000,snd:true,vib:true,fuel:TANK,fuelT:0,cards:[],scores:[],streak:0,bDay:"",refDay:"",refN:0,cq:0,fb:{uid:"",rt:"",code:"",g:"",nk:"",sv:"",dev:""},defis:{},wk:{id:"",p:0},tab:"all",day:"",dayGames:0,dayBonus:"",games:0,seen:{},seenCars:{},reports:[],props:[],anec:0,adAt:0,ads:0,noG:0,gAsk:0,adG:0,pwk:null,per:"wk",nn:null,wkPrize:"",ch:0,dup:{},shop:null};
+var S={v:2,name:"",moto:"",tuto:false,credits:0,xp:0,mode:3,pace:2000,snd:true,vib:true,fuel:TANK,fuelT:0,cards:[],scores:[],streak:0,bDay:"",refDay:"",refN:0,cq:0,fb:{uid:"",rt:"",code:"",g:"",nk:"",sv:"",dev:""},defis:{},wk:{id:"",p:0},tab:"all",day:"",dayGames:0,dayBonus:"",games:0,seen:{},seenCars:{},reports:[],props:[],anec:0,adAt:0,ads:0,noG:0,gAsk:0,adG:0,pwk:null,per:"wk",nn:null,wkPrize:"",ch:0,dup:{},shop:null,tr:null};
 function load(){try{var r=localStorage.getItem("pleinphare2");if(r){var o=JSON.parse(r);for(var k in S)if(o[k]!==undefined)S[k]=o[k];}}catch(e){}
   if(!PACES.some(function(x){return x[0]===S.pace;}))S.pace=2000;
   if(!S.dup||typeof S.dup!=="object")S.dup={};S.ch=Math.max(0,Math.round(+S.ch||0));
@@ -633,7 +633,7 @@ function pub(label,cb,inter){
 function finish(){
   stop();var n=G.items.length,before=level(),pBefore=(S.xp%LEVEL_XP)/LEVEL_XP,gain=G.cr||0,today=dkey(new Date()),bonus=0,card=null;
   S.xp+=G.pts;S.games++;
-  try{stAdd(G.items);setTimeout(stSync,1500);}catch(e){}
+  try{stAdd(G.items);setTimeout(stSync,1500);setTimeout(garSync,3000);}catch(e){}
   wkRoll();S.wk.p+=G.pts;
   if(S.day!==today){S.day=today;S.dayGames=0;}
   S.dayGames++;if(S.dayGames>=3&&S.dayBonus!==today){S.dayBonus=today;S.credits+=50;bonus=50;}
@@ -692,7 +692,7 @@ function daily(){
 /* ---------- Garage ---------- */
 function garage(){
   stop();var keys=Object.keys(CARDS),own=keys.filter(function(k){return S.cards.indexOf(k)>=0;}).sort(function(a,b){return CARDS[b].r-CARDS[a].r||(a<b?-1:1);});
-  var h='<h1 class="rc" style="font-size:34px">MON <span class="lime">GARAGE</span></h1><div style="display:flex;gap:10px;align-items:center;margin:2px 0 10px"><div style="flex:1;border:1px solid #C8F53C;border-radius:14px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center"><span class="mut" style="font-size:12px;letter-spacing:1px">MES CHEVAUX</span><b class="rc lime" style="font-size:24px;white-space:nowrap">'+fr(S.ch)+' ch</b></div><button class="go" data-act="shop" style="width:auto;min-height:52px;padding:0 14px;margin:0"><b class="rc" style="font-size:20px">BOUTIQUE</b></button></div><p class="mut">'+own.length+' carte'+(own.length>1?"s":"")+' sur '+keys.length+'. Une carte tombe à chaque niveau bouclé ou partie presque parfaite.</p><div class="grid3">';
+  var h='<h1 class="rc" style="font-size:34px">MON <span class="lime">GARAGE</span></h1><div style="display:flex;gap:10px;align-items:center;margin:2px 0 10px"><div style="flex:1;border:1px solid #C8F53C;border-radius:14px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center"><span class="mut" style="font-size:12px;letter-spacing:1px">MES CHEVAUX</span><b class="rc lime" style="font-size:24px;white-space:nowrap">'+fr(S.ch)+' ch</b></div><button class="go" data-act="shop" style="width:auto;min-height:52px;padding:0 14px;margin:0"><b class="rc" style="font-size:20px">BOUTIQUE</b></button></div><button class="ghost" data-act="trades" style="min-height:46px;margin-bottom:10px">Mes échanges'+(NET.trN>0?' · <b class="lime">'+NET.trN+' reçu'+(NET.trN>1?"s":"")+'</b>':'')+'</button><p class="mut">'+own.length+' carte'+(own.length>1?"s":"")+' sur '+keys.length+'. Une carte tombe à chaque niveau bouclé ou partie presque parfaite.</p><div class="grid3">';
   [2,1,0].forEach(function(r){var tot=keys.filter(function(k){return CARDS[k].r===r;}).length,n=own.filter(function(k){return CARDS[k].r===r;}).length;h+='<div class="cell" style="border-color:'+RARC[r]+'"><small>'+RAR[r].toUpperCase()+'</small><b class="rc">'+n+' / '+tot+'</b></div>';});
   h+='</div>';
   if(!own.length)h+='<div class="box" style="text-align:center;padding:24px 14px"><p class="rc" style="font-size:22px">GARAGE VIDE</p><p class="mut">Boucle un niveau ou réussis une partie presque parfaite pour gagner ta première carte.</p></div>';
@@ -704,7 +704,7 @@ function cardView(k){
   function cell(l,v,col){return '<div class="box"><p class="mut" style="font-size:12px">'+l+'</p><p class="rc" style="font-size:20px;letter-spacing:0'+(col?";color:"+col:"")+'">'+esc(v)+'</p></div>';}
   show('<div class="row sb"><button class="ghost" data-act="'+(G&&G.end?(G.end.daily?"home":"bilan"):"garage")+'">← '+(G&&G.end?"Retour":"Garage")+'</button><span class="mut">'+(PAYS[car.c]||"")+'</span></div><div class="photo" style="height:min(44vh,300px)"><img alt="'+esc(k)+'" src="'+p.s+'"><span style="left:10px;top:10px;background:'+RARC[c.r]+';color:#0B0C10;font-weight:700">'+RAR[c.r]+'</span></div>'+
   '<div><h1 class="rc" style="font-size:32px">'+esc(k)+'</h1>'+(c.t?'<p class="mut">'+esc(c.t)+'</p>':'')+'</div><div class="grid2">'+(c.y?cell(/\d{4}\s*–/.test(c.y)?"Production":"Lancement",c.y):"")+cell("Pays",PAYS[car.c]||"—")+(c.n?cell("Exemplaires",c.n,"#FFB020"):"")+'</div>'+(c.w?'<p class="mut" style="font-size:12px">Chiffres : Wikipédia</p>':'')+
-  '<p class="mut" style="font-size:12px">Photo : '+esc(p.a||"voir la page")+' · '+esc(p.l)+' · Wikimedia Commons</p>'+(S.dup[k]>0&&!(G&&G.end)?'<div class="box" style="padding:14px"><b style="font-size:15px">Tu as cette carte en '+(S.dup[k]>1?(S.dup[k]+1)+' exemplaires':'double')+'</b><p class="mut" style="font-size:13px;line-height:1.45;margin:6px 0 0">Garde le double pour l\'échanger avec un copain, ou revends-le tout de suite.</p></div><button class="go" data-act="sell" data-k="'+esc(k)+'"><b class="rc" style="font-size:22px">REVENDRE · +'+REV[c.r]+' ch</b></button><button class="ghost" disabled style="opacity:.55;min-height:48px">Échanger avec un copain · bientôt</button>':'')+'<p class="fb" id="fb" role="status"></p>');
+  '<p class="mut" style="font-size:12px">Photo : '+esc(p.a||"voir la page")+' · '+esc(p.l)+' · Wikimedia Commons</p>'+(S.cards.indexOf(k)>=0&&!(G&&G.end)?(trLockD(k)?'<div class="box" style="padding:14px"><b style="font-size:15px">Carte reçue par échange</b><p class="mut" style="font-size:13px;line-height:1.45;margin:6px 0 0">Elle ne peut pas être revendue ni rééchangée avant '+trLockD(k)+' jour'+(trLockD(k)>1?"s":"")+'.</p></div>':(S.dup[k]>0?'<div class="box" style="padding:14px"><b style="font-size:15px">Tu as cette carte en '+(S.dup[k]>1?(S.dup[k]+1)+' exemplaires':'double')+'</b><p class="mut" style="font-size:13px;line-height:1.45;margin:6px 0 0">Garde le double pour l\'échanger avec un copain, ou revends-le tout de suite.</p></div>'+(S.dup[k]>=trRes(k)?'<button class="go" data-act="sell" data-k="'+esc(k)+'"><b class="rc" style="font-size:22px">REVENDRE · +'+REV[c.r]+' ch</b></button>':''):'')+(trCanGive(k)?'<button class="ghost" data-act="tr-new" data-k="'+esc(k)+'" style="min-height:48px">Échanger avec un copain</button>':'<p class="mut" style="font-size:13px;text-align:center">Carte promise dans un échange en attente.</p>')):'')+'<p class="fb" id="fb" role="status"></p>');
 }
 /* ---------- Boutique : 4 cartes par semaine, payées en chevaux (gagnés en jouant, jamais achetés) ---------- */
 var PRIX=[50,150,500],REV=[10,30,100];
@@ -719,9 +719,115 @@ function shopCards(){
 function shop(){
   stop();var ks=shopCards(),h='<button class="ghost" data-act="garage" style="text-align:left">← Mon garage</button><h1 class="rc" style="font-size:34px">LA <span class="lime">BOUTIQUE</span></h1><div style="border:1px solid #C8F53C;border-radius:14px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center"><span class="mut" style="font-size:12px;letter-spacing:1px">MES CHEVAUX</span><b class="rc lime" style="font-size:26px">'+fr(S.ch)+' ch</b></div><p class="mut" style="font-size:13px;line-height:1.45">'+(ks.length?ks.length+' carte'+(ks.length>1?'s proposées, renouvelées':' proposée, renouvelée')+' chaque lundi. ':'')+'Les chevaux se gagnent en jouant : partie sans faute, 7e jour de série, podium de la semaine.</p>';
   if(!ks.length)h+='<div class="box" style="text-align:center;padding:24px 14px"><p class="rc" style="font-size:22px">RIEN À VENDRE</p><p class="mut">Tu as déjà toutes les cartes. Chapeau.</p></div>';
-  ks.forEach(function(k){var c=CARDS[k],pr=PRIX[c.r],has=S.cards.indexOf(k)>=0,ok=!has&&S.ch>=pr;h+='<div style="display:flex;gap:12px;align-items:center;border:1px solid '+RARC[c.r]+';border-radius:16px;padding:8px"><img alt="" src="'+PHOTOS[k].s+'" style="width:96px;height:72px;object-fit:cover;border-radius:10px"><div style="flex:1;min-width:0"><span style="font-size:12px;font-weight:700;color:'+RARC[c.r]+'">'+RAR[c.r]+'</span><br><b style="font-size:14px">'+esc(k)+'</b></div>'+(has?'<span class="lime" style="font-weight:700;font-size:13px;padding:0 10px">Au garage</span>':'<button class="'+(ok?'go':'ghost')+'" data-act="buy" data-k="'+esc(k)+'"'+(ok?'':' disabled')+' aria-label="Acheter '+esc(k)+' pour '+pr+' chevaux" style="width:auto;min-height:44px;padding:0 14px;margin:0'+(ok?'':';opacity:.5')+'"><b class="rc" style="font-size:18px">'+pr+' ch</b></button>')+'</div>';});
+  ks.forEach(function(k){var c=CARDS[k],pr=PRIX[c.r],has=S.cards.indexOf(k)>=0,ok=!has&&chFree()>=pr;h+='<div style="display:flex;gap:12px;align-items:center;border:1px solid '+RARC[c.r]+';border-radius:16px;padding:8px"><img alt="" src="'+PHOTOS[k].s+'" style="width:96px;height:72px;object-fit:cover;border-radius:10px"><div style="flex:1;min-width:0"><span style="font-size:12px;font-weight:700;color:'+RARC[c.r]+'">'+RAR[c.r]+'</span><br><b style="font-size:14px">'+esc(k)+'</b></div>'+(has?'<span class="lime" style="font-weight:700;font-size:13px;padding:0 10px">Au garage</span>':'<button class="'+(ok?'go':'ghost')+'" data-act="buy" data-k="'+esc(k)+'"'+(ok?'':' disabled')+' aria-label="Acheter '+esc(k)+' pour '+pr+' chevaux" style="width:auto;min-height:44px;padding:0 14px;margin:0'+(ok?'':';opacity:.5')+'"><b class="rc" style="font-size:18px">'+pr+' ch</b></button>')+'</div>';});
   show(h+'<p class="mut" style="font-size:12px;text-align:center">Classique '+PRIX[0]+' ch · Rare '+PRIX[1]+' ch · Légende '+PRIX[2]+' ch</p>'+navBar("garage"));
 }
+
+/* ---------- Échanges entre copains : carte contre carte, complément en chevaux payé par celui qui propose ---------- */
+var TR_MAX=3,TR_DAYS=3,TR_LOCK=7,TRC=null;
+function trS(){var w=weekId();if(!S.tr||typeof S.tr!=="object")S.tr={};var t=S.tr;if(t.w!==w){t.w=w;t.n=0;}if(!Array.isArray(t.p))t.p=[];if(!Array.isArray(t.a))t.a=[];if(!t.lock||typeof t.lock!=="object")t.lock={};var now=Date.now();for(var k in t.lock)if(!(t.lock[k]>now))delete t.lock[k];t.n=Math.max(0,+t.n||0);return t;}
+function trLockD(k){var v=trS().lock[k];return v?Math.max(1,Math.ceil((v-Date.now())/864e5)):0;}
+function trRes(k){return trS().p.filter(function(p){return p.ga===k;}).length;}
+function trResCh(){var n=0;trS().p.forEach(function(p){n+=+p.ch||0;});return n;}
+function chFree(){return Math.max(0,S.ch-trResCh());}
+function trCanGive(k){return S.cards.indexOf(k)>=0&&!trLockD(k)&&1+(S.dup[k]||0)>trRes(k);}
+function cardTake(k){if(S.dup[k]>0){S.dup[k]--;if(!S.dup[k])delete S.dup[k];}else{var i=S.cards.indexOf(k);if(i>=0)S.cards.splice(i,1);}}
+function cardGive(k){if(S.cards.indexOf(k)>=0)S.dup[k]=(S.dup[k]||0)+1;else S.cards.push(k);}
+function trExp(x){return Date.now()-Date.parse(x.t)>TR_DAYS*864e5;}
+function trCap(ga,gb){if(!CARDS[ga]||!CARDS[gb])return 0;return Math.max(0,Math.min(PRIX[CARDS[gb].r]-PRIX[CARDS[ga].r],Math.floor(chFree()/10)*10));}
+function garSync(){
+  if(!online()||!S.fb.uid||NET.garBusy)return;var t=trS(),d=S.cards.filter(function(k){return CARDS[k];}).sort().map(function(k){return S.dup[k]>0?k+"\t"+(S.dup[k]+1):k;}).join("\n"),h=stHash(d);
+  if(t.g===h)return;NET.garBusy=true;
+  fbTok().then(function(tok){return jpost(fbDoc("/garages/"+S.fb.uid),fenc({d:d,n:S.cards.length,t:new Date()}),tok,"PATCH");}).then(function(){t.g=h;save();},function(){}).then(function(){NET.garBusy=false;});
+}
+function trLoad(force){
+  if(!online()||!S.fb.uid)return Promise.reject(new Error("hors ligne"));
+  if(!force&&NET.tr&&Date.now()-NET.trT<60000)return Promise.resolve(NET.tr);
+  var me=S.fb.uid;function q(tok,f){return fbQuery(tok,{from:[{collectionId:"trades"}],where:{fieldFilter:{field:{fieldPath:f},op:"EQUAL",value:{stringValue:me}}},limit:60});}
+  return fbTok().then(function(tok){return Promise.all([q(tok,"a"),q(tok,"b")]).then(function(r){var l=r[0].concat(r[1]);trApply(l,tok);NET.tr=l;NET.trT=Date.now();NET.trN=l.filter(function(x){return x.b===me&&x.st==="p"&&!trExp(x);}).length;return l;});});
+}
+function trApply(l,tok){
+  var t=trS(),now=Date.now(),me=S.fb.uid,ids={},chg=false,msg="";
+  l.forEach(function(x){ids[x.id]=x;
+    if(x.st==="ok"&&t.a.indexOf(x.id)<0){var mine=x.a===me,out=mine?x.ga:x.gb,inn=mine?x.gb:x.ga;
+      if(S.cards.indexOf(out)>=0){cardTake(out);cardGive(inn);S.ch=Math.max(0,S.ch+(mine?-1:1)*(+x.ch||0));t.lock[inn]=now+TR_LOCK*864e5;if(mine)msg=cleanName(x.bn)+" a accepté : « "+inn+" » rejoint ton garage.";}
+      t.a.push(x.id);if(t.a.length>80)t.a.shift();chg=true;}
+    // ménage : les échanges terminés depuis longtemps sont effacés
+    var old=now-Date.parse(x.t2||x.t);if(tok&&((x.st==="ok"&&old>30*864e5)||(x.st!=="ok"&&x.st!=="p"&&old>2*864e5)||(x.st==="p"&&old>(TR_DAYS+2)*864e5)))jpost(fbDoc("/trades/"+x.id),undefined,tok,"DELETE").catch(function(){});
+  });
+  t.p=t.p.filter(function(p){var x=ids[p.id];
+    if(!x){if(now-p.t<120000)return true;t.n=Math.max(0,t.n-1);chg=true;return false;}
+    if(x.st==="p"){if(!trExp(x))return true;t.n=Math.max(0,t.n-1);chg=true;msg=msg||cleanName(x.bn)+" n'a pas répondu : ton échange a expiré.";return false;}
+    if(x.st!=="ok"){t.n=Math.max(0,t.n-1);if(x.st==="no")msg=msg||cleanName(x.bn)+" a refusé ton échange.";}
+    chg=true;return false;});
+  if(chg){save();cloudSave(true);garSync();}
+  if(msg)toast(msg);
+}
+function trBoot(){if(!online()||!S.fb.uid||!S.name)return;garSync();trLoad().then(function(l){if(NET.trN>0){var x=l.filter(function(x){return x.b===S.fb.uid&&x.st==="p"&&!trExp(x);})[0];toast(cleanName(x.an)+" te propose un échange : regarde dans ton garage.");}},function(){});}
+function trErr(e){return e&&e.status===403?"Les échanges ne sont pas encore ouverts. Réessaie un peu plus tard.":"Connexion impossible pour le moment.";}
+function trImg(k,w,h){var c=CARDS[k],p=PHOTOS[k];return c&&p?'<img alt="'+esc(k)+'" src="'+p.s+'" style="width:'+w+'px;height:'+h+'px;object-fit:cover;border-radius:8px;border:2px solid '+RARC[c.r]+'">':'<span class="mut" style="width:'+w+'px;height:'+h+'px;border:2px solid #343846;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:11px;text-align:center">'+esc(k)+'</span>';}
+function trBox(k,lab,sub,act){var c=CARDS[k],tag=act?'button data-act="'+act+'"':'div',end=act?'button':'div';
+  if(!c||!PHOTOS[k])return '<'+tag+' class="card" style="flex:1;min-width:0;border:2px dashed #343846;border-radius:16px;min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px;text-align:center"><span class="mut" style="font-size:11px;letter-spacing:1.5px">'+lab+'</span><b style="font-size:14px">'+esc(k||"Choisir une carte")+'</b></'+end+'>';
+  return '<'+tag+' class="card" style="flex:1;min-width:0;border:2px solid '+RARC[c.r]+';border-radius:16px;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch"><div class="mut" style="font-size:11px;letter-spacing:1.5px;padding:8px 10px 6px">'+lab+'</div><img alt="" src="'+PHOTOS[k].s+'" style="width:100%;height:96px;object-fit:cover;display:block"><div style="padding:8px 10px 10px"><span style="font-size:11px;font-weight:700;color:'+RARC[c.r]+'">'+RAR[c.r].toUpperCase()+'</span><br><b style="font-size:13px;line-height:1.25;display:block">'+esc(k)+'</b>'+(sub?'<span class="mut" style="font-size:11px">'+sub+'</span>':'')+'</div></'+end+'>';}
+var TR_ARROW='<div aria-hidden="true" style="align-self:center;font-size:22px;color:#C8F53C;font-weight:800">⇄</div>';
+function trades(){
+  stop();TRC=null;var t=trS();
+  show('<button class="ghost" data-act="garage" style="text-align:left">← Mon garage</button><h1 class="rc" style="font-size:34px">MES <span class="lime">ÉCHANGES</span></h1><div style="border:1px solid #C8F53C;border-radius:14px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center"><span class="mut" style="font-size:12px;letter-spacing:1px">CETTE SEMAINE</span><b class="rc lime" id="trn" style="font-size:22px">'+t.n+' sur '+TR_MAX+'</b></div><div id="trl"><p class="mut" style="text-align:center;padding:18px 0">Chargement…</p></div><button class="go" data-act="tr-new"><b class="rc" style="font-size:22px">PROPOSER UN ÉCHANGE</b></button><p class="mut" style="font-size:12px;line-height:1.45;text-align:center">Entre copains, '+TR_MAX+' échanges par semaine. Une carte reçue reste bloquée '+TR_LOCK+' jours.</p><p class="fb" id="fb" role="status"></p>'+navBar("garage"));
+  if(!online()||!S.fb.uid){$("trl").innerHTML='<div class="box" style="text-align:center;padding:18px 14px"><p class="mut">Les échanges passent par internet. Connecte-toi et ajoute un copain dans le classement.</p></div>';return;}
+  trLoad(true).then(function(l){if(!$("trl"))return;var me=S.fb.uid;$("trn").textContent=trS().n+" sur "+TR_MAX;
+    function row(x,who,st,col,extra,act){var tag=act?'button data-act="tr-open" data-k="'+x.id+'"':'div';return '<'+tag+' class="box" style="display:block;width:100%;text-align:left;margin-top:8px;padding:10px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px"><b style="font-size:14px">'+who+'</b><span style="font-size:12px;font-weight:700;color:'+col+'">'+st+'</span></div><div style="display:flex;gap:8px;align-items:center">'+trImg(x.a===me?x.ga:x.gb,76,56)+'<span aria-hidden="true" style="color:#C8F53C;font-weight:800;font-size:18px">⇄</span>'+trImg(x.a===me?x.gb:x.ga,76,56)+'<span class="mut" style="font-size:12px;line-height:1.4;flex:1">'+extra+'</span></div></'+(act?'button':'div')+'>';}
+    function left(x){var d=Math.max(1,Math.ceil((Date.parse(x.t)+TR_DAYS*864e5-Date.now())/864e5));return "encore "+d+" jour"+(d>1?"s":"");}
+    function comp(x,mine){return +x.ch?(mine?"+"+x.ch+" ch de ta part":"+"+x.ch+" ch pour toi"):"sans complément";}
+    var rc=l.filter(function(x){return x.b===me&&x.st==="p"&&!trExp(x);}),sn=l.filter(function(x){return x.a===me&&x.st==="p"&&!trExp(x);}),dn=l.filter(function(x){return x.st==="ok";}).sort(function(a,b){return Date.parse(b.t2||b.t)-Date.parse(a.t2||a.t);}).slice(0,5),h="";
+    function tit(s){return '<div class="mut" style="font-size:12px;letter-spacing:2px;margin-top:14px">'+s+'</div>';}
+    if(rc.length){h+=tit("REÇUS");rc.forEach(function(x){h+=row(x,esc(cleanName(x.an))+" te propose","À TOI DE RÉPONDRE","#C8F53C",comp(x,false)+"<br>"+left(x),true);});}
+    if(sn.length){h+=tit("ENVOYÉS");sn.forEach(function(x){h+=row(x,"À "+esc(cleanName(x.bn)),"EN ATTENTE","#FFB020",comp(x,true)+"<br>"+left(x),false)+'<button class="ghost" data-act="tr-cancel" data-k="'+x.id+'" style="min-height:44px;font-size:13px;margin-top:6px">Annuler cette proposition</button>';});}
+    if(dn.length){h+=tit("TERMINÉS");dn.forEach(function(x){var inn=x.a===me?x.gb:x.ga,lk=trLockD(inn),ago=Math.floor((Date.now()-Date.parse(x.t2||x.t))/864e5);h+=row(x,"Avec "+esc(cleanName(x.a===me?x.bn:x.an)),"FAIT","#B4B9C6",(ago<1?"aujourd'hui":ago===1?"hier":"il y a "+ago+" jours")+(lk?"<br>carte bloquée encore "+lk+" j":""),false);});}
+    if(!h)h='<div class="box" style="text-align:center;padding:22px 14px;margin-top:10px"><p class="rc" style="font-size:22px">AUCUN ÉCHANGE</p><p class="mut">Propose une de tes cartes à un copain contre une des siennes.</p></div>';
+    $("trl").innerHTML=h;
+  },function(e){if($("trl"))$("trl").innerHTML='<div class="box" style="text-align:center;padding:18px 14px;margin-top:10px"><p class="mut">'+trErr(e)+'</p></div>';});
+}
+function trCompose(){
+  stop();var c=TRC,t=trS(),ok=c.b&&c.ga&&c.gb,cap=ok?trCap(c.ga,c.gb):0,gap=ok&&CARDS[c.ga]&&CARDS[c.gb]?PRIX[CARDS[c.gb].r]-PRIX[CARDS[c.ga].r]:0;c.ch=Math.max(0,Math.min(c.ch||0,cap));
+  var h='<button class="ghost" data-act="trades" style="text-align:left">← Mes échanges</button><h1 class="rc" style="font-size:34px">PROPOSER UN <span class="lime">ÉCHANGE</span></h1>'+
+  '<button class="box" data-act="tr-pick-f" style="display:flex;width:100%;justify-content:space-between;align-items:center;min-height:48px"><span class="mut" style="font-size:13px">Avec</span><b style="font-size:15px">'+(c.b?esc(cleanName(c.bn)):"Choisir un copain")+' ▾</b></button>'+
+  '<div style="display:flex;gap:8px">'+trBox(c.ga,"JE DONNE",c.ga&&S.dup[c.ga]>0?"mon double":"",'tr-pick-a')+TR_ARROW+trBox(c.gb,"JE DEMANDE",c.gb&&c.gar&&c.gar[c.gb]>1?"il l'a en double":"",c.b?'tr-pick-b':'tr-pick-f')+'</div>';
+  if(ok&&cap>0)h+='<div class="box" style="padding:12px 14px"><div style="display:flex;justify-content:space-between;align-items:center"><label for="trch" style="font-size:14px;font-weight:700">J\'ajoute des chevaux</label><b class="rc lime" id="trchv" style="font-size:24px">+'+c.ch+' ch</b></div><input type="range" id="trch" min="0" max="'+cap+'" step="10" value="'+c.ch+'" style="width:100%;height:44px;accent-color:#C8F53C;margin:0"><div style="display:flex;justify-content:space-between" class="mut"><span style="font-size:12px">0</span><span style="font-size:12px">maximum '+cap+' ch · j\'en ai '+fr(chFree())+'</span></div></div>';
+  h+='<p class="mut" style="font-size:12px;line-height:1.45">'+(ok?(gap>0?"Le complément est plafonné à l'écart de prix en boutique ("+PRIX[CARDS[c.gb].r]+" − "+PRIX[CARDS[c.ga].r]+" = "+gap+" ch). ":"Pas de complément possible : la carte demandée n'est pas plus rare que la tienne. "):"Choisis un copain, la carte que tu donnes et celle que tu demandes. ")+"Il te reste "+Math.max(0,TR_MAX-t.n)+" échange"+(TR_MAX-t.n>1?"s":"")+" cette semaine.</p>"+
+  '<button class="go" data-act="tr-send"'+(ok&&t.n<TR_MAX?'':' disabled style="opacity:.45"')+'><b class="rc" style="font-size:22px">'+(c.b?"ENVOYER À "+esc(cleanName(c.bn)).toUpperCase():"ENVOYER")+'</b></button><p class="fb" id="fb" role="status"></p>';
+  show(h+navBar("garage"));
+}
+function trGrid(title,back,list,act,counts,empty){
+  var h='<button class="ghost" data-act="tr-back" style="text-align:left">← '+back+'</button><h1 class="rc" style="font-size:30px">'+title+'</h1>';
+  if(!list.length)h+='<div class="box" style="text-align:center;padding:22px 14px"><p class="mut">'+empty+'</p></div>';
+  else{h+='<div class="grid2">';list.sort(function(a,b){return CARDS[b].r-CARDS[a].r||(a<b?-1:1);}).forEach(function(k){var c=CARDS[k];h+='<button class="card" data-act="'+act+'" data-k="'+esc(k)+'" style="position:relative;border-color:'+RARC[c.r]+'">'+(counts[k]>1?'<span style="position:absolute;top:8px;right:8px;background:#C8F53C;color:#14161D;font-weight:800;font-size:12px;border-radius:999px;padding:3px 8px">×'+counts[k]+'</span>':'')+'<img alt="" loading="lazy" src="'+PHOTOS[k].s+'"><div><span style="font-size:12px;font-weight:700;color:'+RARC[c.r]+'">'+RAR[c.r]+'</span><br><b style="font-size:14px">'+esc(k)+'</b></div></button>';});h+='</div>';}
+  show(h+navBar("garage"));
+}
+function trPickF(){
+  stop();show('<button class="ghost" data-act="tr-back" style="text-align:left">← Retour</button><h1 class="rc" style="font-size:30px">AVEC <span class="lime">QUEL COPAIN ?</span></h1><div id="trl"><p class="mut" style="text-align:center;padding:18px 0">Chargement…</p></div>'+navBar("garage"));
+  loadFriends().then(function(l){if(!$("trl"))return;if(!l.length){$("trl").innerHTML='<div class="box" style="text-align:center;padding:22px 14px"><p class="mut">Tu n\'as pas encore de copain. Ajoutes-en un dans Classement, onglet Mes copains.</p></div>';return;}
+    var h="";l.slice().sort(function(a,b){return(a.name||"")<(b.name||"")?-1:1;}).forEach(function(f){h+='<button class="box" data-act="tr-f" data-k="'+esc(f.id)+'" data-n="'+esc(cleanName(f.name))+'" style="display:flex;width:100%;justify-content:space-between;align-items:center;min-height:52px;margin-top:8px"><b style="font-size:15px">'+esc(cleanName(f.name))+'</b><span class="mut" style="font-size:13px">'+(f.cards||0)+' carte'+(f.cards>1?"s":"")+'</span></button>';});$("trl").innerHTML=h;},
+  function(e){if($("trl"))$("trl").innerHTML='<div class="box" style="text-align:center;padding:18px 14px"><p class="mut">'+trErr(e)+'</p></div>';});
+}
+function trGarage(uid){return fbTok().then(function(tok){return jpost(fbDoc("/garages/"+uid),undefined,tok,"GET");}).then(function(d){var o={};String(fdec(d).d||"").split("\n").forEach(function(l){var p=l.split("\t");if(p[0])o[p[0]]=+p[1]||1;});return o;},function(e){if(e&&e.status===404)return null;throw e;});}
+function trPickB(){
+  var c=TRC;if(!c||!c.b)return trPickF();
+  function draw(){if(c.gar===null)return trGrid("LE GARAGE DE <span class=\"lime\">"+esc(cleanName(c.bn)).toUpperCase()+"</span>","Retour",[],"tr-b",{},esc(cleanName(c.bn))+" doit d'abord ouvrir le jeu à jour pour partager son garage.");
+    trGrid("LE GARAGE DE <span class=\"lime\">"+esc(cleanName(c.bn)).toUpperCase()+"</span>","Retour",Object.keys(c.gar).filter(function(k){return CARDS[k]&&PHOTOS[k];}),"tr-b",c.gar,"Son garage est vide pour l'instant.");}
+  if(c.gar!==undefined)return draw();
+  stop();show('<button class="ghost" data-act="tr-back" style="text-align:left">← Retour</button><p class="mut" style="text-align:center;padding:30px 0">Ouverture du garage de '+esc(cleanName(c.bn))+'…</p><p class="fb" id="fb" role="status"></p>'+navBar("garage"));
+  trGarage(c.b).then(function(g){if(TRC!==c)return;c.gar=g;draw();},function(e){if(TRC!==c)return;if($("fb")){$("fb").textContent=trErr(e);$("fb").style.color="#FF7A6B";}});
+}
+function trView(id){
+  stop();var x=(NET.tr||[]).filter(function(y){return y.id===id;})[0],me=S.fb.uid;if(!x||x.b!==me||x.st!=="p"||trExp(x))return trades();
+  var t=trS(),has=S.cards.indexOf(x.gb)>=0,can=trCanGive(x.gb),known=CARDS[x.ga]&&PHOTOS[x.ga],d=Math.max(1,Math.ceil((Date.parse(x.t)+TR_DAYS*864e5-Date.now())/864e5)),why=!known?"Mets le jeu à jour pour voir cette carte et répondre.":!has?"Tu n'as plus cette carte : tu ne peux que refuser.":!can?"Cette carte est bloquée ou déjà promise dans un autre échange.":t.n>=TR_MAX?"Tu as déjà fait tes "+TR_MAX+" échanges de la semaine. Tu pourras accepter lundi.":"";
+  show('<button class="ghost" data-act="trades" style="text-align:left">← Mes échanges</button><div><p class="mut" style="font-size:12px;letter-spacing:2px">ÉCHANGE REÇU</p><h1 class="rc" style="font-size:34px"><span class="lime">'+esc(cleanName(x.an)).toUpperCase()+'</span> TE PROPOSE</h1></div><div style="display:flex;gap:8px">'+trBox(x.gb,"TU DONNES",S.dup[x.gb]>0?"ton double":"ta seule carte")+TR_ARROW+trBox(x.ga,"TU REÇOIS",S.cards.indexOf(x.ga)>=0?"tu l'as déjà":"nouvelle pour toi")+'</div>'+
+  (+x.ch?'<div style="border:1px solid #C8F53C;border-radius:14px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center"><span style="font-size:14px">'+esc(cleanName(x.an))+' ajoute</span><b class="rc lime" style="font-size:26px">+'+x.ch+' ch</b></div>':'')+
+  '<div class="box" style="padding:12px 14px"><p class="mut" style="font-size:13px;line-height:1.5;margin:0">Si tu acceptes, l\'échange est fait tout de suite et il est définitif. La carte reçue ne peut pas être revendue ni rééchangée pendant '+TR_LOCK+' jours.</p></div><p class="mut" style="font-size:12px;text-align:center">Proposition valable encore '+d+' jour'+(d>1?"s":"")+'</p>'+
+  (why?'<p style="font-size:13px;color:#FFB020;text-align:center;line-height:1.4">'+why+'</p>':'<button class="go" data-act="tr-yes" data-k="'+x.id+'"><b class="rc" style="font-size:24px">ACCEPTER</b></button>')+'<button class="ghost" data-act="tr-no" data-k="'+x.id+'" style="min-height:48px">Refuser</button><p class="fb" id="fb" role="status"></p>'+navBar("garage"));
+}
+function trSet(id,st){return fbTok().then(function(tok){return jpost(fbDoc("/trades/"+id)+"?updateMask.fieldPaths=st&updateMask.fieldPaths=t2",fenc({st:st,t2:new Date()}),tok,"PATCH");});}
+function trSay(m,ok){if($("fb")){$("fb").textContent=m;$("fb").style.color=ok?"#B4B9C6":"#FF7A6B";}}
 
 /* ---------- Classement, proposer, profil ---------- */
 /* ---------- Contenu distant : questions ajoutées, corrigées ou retirées sans mise à jour de l'appli ---------- */
@@ -1016,7 +1122,7 @@ function wipeOnline(){
   if(!online()||!S.fb.uid)return Promise.resolve();
   var tk;return fbTok().then(function(tok){tk=tok;return fbQuery(tok,{from:[{collectionId:"friendships"}],where:{fieldFilter:{field:{fieldPath:"m"},op:"ARRAY_CONTAINS",value:{stringValue:S.fb.uid}}},limit:100});})
   .then(function(fs){return Promise.all(fs.map(function(f){return jpost(fbDoc("/friendships/"+f.id),undefined,tk,"DELETE").catch(function(){});}));}).catch(function(e){if(!tk)throw e;})
-  .then(function(){var nk=S.fb.nk;return Promise.all([nk?jpost(fbDoc("/pseudos/"+nk),undefined,tk,"DELETE").catch(function(){}):0,jpost(fbDoc("/saves/"+S.fb.uid),undefined,tk,"DELETE").catch(function(){}),jpost(fbDoc("/stats/"+S.fb.uid),undefined,tk,"DELETE").catch(function(){})]);}).then(function(){try{localStorage.removeItem(ST_KEY);}catch(e){}})
+  .then(function(){var nk=S.fb.nk;return Promise.all([nk?jpost(fbDoc("/pseudos/"+nk),undefined,tk,"DELETE").catch(function(){}):0,jpost(fbDoc("/saves/"+S.fb.uid),undefined,tk,"DELETE").catch(function(){}),jpost(fbDoc("/garages/"+S.fb.uid),undefined,tk,"DELETE").catch(function(){}),Promise.all(["a","b"].map(function(f){return fbQuery(tk,{from:[{collectionId:"trades"}],where:{fieldFilter:{field:{fieldPath:f},op:"EQUAL",value:{stringValue:S.fb.uid}}},limit:60}).then(function(l){return Promise.all(l.map(function(x){return jpost(fbDoc("/trades/"+x.id),undefined,tk,"DELETE").catch(function(){});}));});})).catch(function(){}),jpost(fbDoc("/stats/"+S.fb.uid),undefined,tk,"DELETE").catch(function(){})]);}).then(function(){try{localStorage.removeItem(ST_KEY);}catch(e){}})
   .then(function(){return jpost(fbDoc("/players/"+S.fb.uid),undefined,tk,"DELETE");}).then(function(){NET.top=null;NET.friends=null;S.fb.nk="";save();});
 }
 function sendMod(col,o){if(!online())return;fbTok().then(function(tok){o.uid=S.fb.uid;o.name=cleanName(S.name);o.t=new Date();return jpost(fbDoc("/"+col),fenc(o),tok);}).catch(function(){});}
@@ -1256,9 +1362,28 @@ var ACT={
   "refill-pay":function(){var pr=fullPrice(),today=dkey(new Date());if(S.credits<pr)return;S.credits-=pr;S.refN=(S.refDay===today?(S.refN||0):0)+1;S.refDay=today;S.fuel=TANK;S.fuelT=0;save();G?renderQ():home();},
   "refill-wait":function(){regen();if(S.fuel>0&&G)renderQ();else panne();},
   card:function(el){cardView(el.getAttribute("data-k"));},
+  trades:function(){trades();},
+  "tr-new":function(el){var k=el.getAttribute("data-k");TRC={ch:0,ga:k&&trCanGive(k)?k:null};trCompose();},
+  "tr-back":function(){if(TRC)trCompose();else trades();},
+  "tr-pick-f":function(){trPickF();},
+  "tr-f":function(el){var id=el.getAttribute("data-k");if(TRC.b!==id){TRC.b=id;TRC.bn=el.getAttribute("data-n");TRC.gb=null;TRC.gar=undefined;}if(TRC.ga)trPickB();else trCompose();},
+  "tr-pick-a":function(){var cnt={};S.cards.forEach(function(k){cnt[k]=1+(S.dup[k]||0);});trGrid("JE <span class=\"lime\">DONNE</span>","Retour",S.cards.filter(function(k){return CARDS[k]&&PHOTOS[k]&&trCanGive(k);}),"tr-a",cnt,"Aucune carte à donner pour l'instant : garage vide, ou cartes bloquées après un échange.");},
+  "tr-a":function(el){TRC.ga=el.getAttribute("data-k");trCompose();},
+  "tr-pick-b":function(){trPickB();},
+  "tr-b":function(el){TRC.gb=el.getAttribute("data-k");trCompose();},
+  "tr-send":function(el){var c=TRC,t=trS();if(!c||!c.b||!c.ga||!c.gb||NET.trBusy)return;if(t.n>=TR_MAX)return trSay("Tu as déjà fait tes "+TR_MAX+" échanges de la semaine.");if(!trCanGive(c.ga))return trSay("Cette carte n'est plus disponible.");
+    var ch=Math.max(0,Math.min(Math.round((+c.ch||0)/10)*10,trCap(c.ga,c.gb))),id="",al="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";for(var i=0;i<14;i++)id+=al.charAt(Math.floor(Math.random()*al.length));
+    NET.trBusy=true;trSay("Envoi…",true);
+    fbTok().then(function(tok){return jpost(fbDoc("/trades/"+id),fenc({a:S.fb.uid,b:c.b,an:cleanName(S.name),bn:cleanName(c.bn),ga:c.ga,gb:c.gb,ch:ch,st:"p",t:new Date()}),tok,"PATCH");})
+    .then(function(){NET.trBusy=false;t.p.push({id:id,ga:c.ga,ch:ch,t:Date.now()});t.n++;save();cloudSave(true);NET.tr=null;toast("Proposition envoyée à "+cleanName(c.bn)+".");trades();},function(e){NET.trBusy=false;trSay(trErr(e));});},
+  "tr-open":function(el){trView(el.getAttribute("data-k"));},
+  "tr-yes":function(el){var id=el.getAttribute("data-k"),x=(NET.tr||[]).filter(function(y){return y.id===id;})[0],t=trS();if(!x||NET.trBusy||!trCanGive(x.gb)||t.n>=TR_MAX)return;NET.trBusy=true;trSay("Échange en cours…",true);
+    trSet(id,"ok").then(function(){NET.trBusy=false;x.st="ok";x.t2=new Date().toISOString();t.n++;trApply([x]);NET.trN=Math.max(0,(NET.trN||1)-1);toast("Échange fait : « "+x.ga+" » rejoint ton garage.");if(CARDS[x.ga]&&PHOTOS[x.ga])cardView(x.ga);else trades();},function(e){NET.trBusy=false;NET.tr=null;trSay(e&&e.status===403?"Cette proposition n'est plus valable.":"Connexion impossible pour le moment.");});},
+  "tr-no":function(el){var id=el.getAttribute("data-k");if(NET.trBusy)return;NET.trBusy=true;trSet(id,"no").then(function(){NET.trBusy=false;NET.trN=Math.max(0,(NET.trN||1)-1);toast("Proposition refusée.");trades();},function(e){NET.trBusy=false;trSay(trErr(e));});},
+  "tr-cancel":function(el){var id=el.getAttribute("data-k");if(NET.trBusy)return;NET.trBusy=true;trSet(id,"x").then(function(){NET.trBusy=false;toast("Proposition annulée.");trades();},function(e){NET.trBusy=false;trSay(e&&e.status===403?"Trop tard : il a déjà répondu.":"Connexion impossible pour le moment.");trades();});},
   shop:function(){shop();},
-  buy:function(el){var k=el.getAttribute("data-k"),c=CARDS[k];if(!c||S.cards.indexOf(k)>=0||shopCards().indexOf(k)<0||S.ch<PRIX[c.r])return;S.ch-=PRIX[c.r];S.cards.push(k);save();cloudSave(true);toast("« "+k+" » rejoint ton garage.");shop();},
-  sell:function(el){var k=el.getAttribute("data-k"),c=CARDS[k];if(!c||!(S.dup[k]>0))return;S.dup[k]--;if(!S.dup[k])delete S.dup[k];S.ch+=REV[c.r];save();cloudSave(true);toast("Double revendu : +"+REV[c.r]+" ch");cardView(k);},
+  buy:function(el){var k=el.getAttribute("data-k"),c=CARDS[k];if(!c||S.cards.indexOf(k)>=0||shopCards().indexOf(k)<0||chFree()<PRIX[c.r])return;S.ch-=PRIX[c.r];S.cards.push(k);save();cloudSave(true);garSync();toast("« "+k+" » rejoint ton garage.");shop();},
+  sell:function(el){var k=el.getAttribute("data-k"),c=CARDS[k];if(!c||!(S.dup[k]>0)||trLockD(k)||S.dup[k]<trRes(k))return;S.dup[k]--;if(!S.dup[k])delete S.dup[k];S.ch+=REV[c.r];save();cloudSave(true);garSync();toast("Double revendu : +"+REV[c.r]+" ch");cardView(k);},
   bilan:function(){if(G&&G.end)bilan(false);else home();},recap:function(){if(G&&G.end)recap();},
   "daily-ok":function(el){var st=+el.getAttribute("data-st")||1,d=(st-1)%7,today=dkey(new Date());if(S.bDay===today)return home();S.bDay=today;S.streak=st;S.credits+=BONUS[d];if(d===6){S.ch+=30;setTimeout(function(){toast("7e jour de série : +30 ch");},600);}
     var won=null;if(d===6){var fr1=Object.keys(CARDS).filter(function(k){return S.cards.indexOf(k)<0&&PHOTOS[k];}),rare=fr1.filter(function(k){return CARDS[k].r===1;}),pool=rare.length?rare:fr1;if(pool.length){won=pool[Math.floor(Math.random()*pool.length)];S.cards.push(won);}}
@@ -1278,6 +1403,7 @@ var ACT={
     if(!q||a.some(function(x){return !x;})){fb.textContent="Il manque la question ou une des quatre réponses.";fb.style.color="#F0766B";return;}
     S.props.push({c:$("pc").value,q:q,a:a,s:$("ps").value.trim()});sendMod("propositions",{c:$("pc").value,q:q.slice(0,300),a:a.map(function(x){return x.slice(0,120);}),s:$("ps").value.trim().slice(0,200)});S.props=S.props.slice(-40);save();proposer();$("fb").textContent="Proposition enregistrée. Merci !";$("fb").style.color="#4CC38A";}
 };
+app.addEventListener("input",function(ev){var el=ev.target;if(el&&el.id==="trch"&&TRC){TRC.ch=+el.value||0;if($("trchv"))$("trchv").textContent="+"+TRC.ch+" ch";}});
 app.addEventListener("click",function(ev){var el=ev.target;while(el&&el!==app&&!(el.getAttribute&&el.getAttribute("data-act")))el=el.parentNode;if(!el||el===app||el.disabled)return;var f=ACT[el.getAttribute("data-act")];if(f)f(el);});
 app.addEventListener("change",function(ev){var k=ev.target&&ev.target.getAttribute&&ev.target.getAttribute("data-tog");if(k==="nn"){S.nn=ev.target.checked?1:0;save();if(S.nn){try{window.PPNative.askNotifPerm();}catch(e){}}nnSync();return;}if(k){S[k]=!!ev.target.checked;save();}});
 window.__back=function(){if($("qs")){ACT["quit-no"]();return 1;}if(G&&document.querySelector('[data-act="quit"]')){ACT.quit();return 1;}if(G)return 1;var on=document.querySelector("nav button.on");if(on&&on.getAttribute("data-act")==="home")return 0;if(!S.name)return 0;home();return 1;};
@@ -1290,8 +1416,8 @@ function intro(){var el=$("intro");if(!el)return;var seen=0;try{seen=sessionStor
   var calm=window.matchMedia&&window.matchMedia("(prefers-reduced-motion:reduce)").matches;
   if(!calm){setTimeout(function(){tone(1400,900,0.05,"square",0.025);},600);setTimeout(function(){tone(1500,1000,0.05,"square",0.025);},1000);setTimeout(function(){tone(180,620,0.55,"triangle",0.05);},1090);}
   setTimeout(end,calm?1400:4000);}
-var BUILD="49";
-load();contentBoot();rpLoad();home();intro();setTimeout(contentSync,1500);setTimeout(cloudCheck,2500);setTimeout(weekPrize,5000);setTimeout(nnSync,7000);
+var BUILD="50";
+load();contentBoot();rpLoad();home();intro();setTimeout(contentSync,1500);setTimeout(cloudCheck,2500);setTimeout(weekPrize,5000);setTimeout(nnSync,7000);setTimeout(trBoot,4000);
 try{if(window.PPNative&&PPNative.booted&&$("app")&&$("app").innerHTML.length>50)PPNative.booted();}catch(e){}
 document.addEventListener("visibilitychange",function(){if(document.hidden)cloudSave(false);else if(!G&&Date.now()-(NET.ckAt||0)>600000){NET.ckAt=Date.now();cloudCheck();}});
 </script>
