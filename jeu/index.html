@@ -10,9 +10,9 @@
 </style>
 <style>
 *{box-sizing:border-box}
-html,body{margin:0;overflow-x:hidden;max-width:100%;background:#0B0C10;color:#fff;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+html,body{margin:0;background:#0B0C10;color:#fff;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 body{background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.03) 0,rgba(255,255,255,.03) 2px,transparent 2px,transparent 8px);min-height:100vh;min-height:var(--vh,100vh);overscroll-behavior:none;touch-action:pan-x pan-y;-webkit-text-size-adjust:100%}
-#app{max-width:480px;margin:0 auto;min-height:100vh;min-height:100dvh;min-height:var(--vh,100dvh);padding:12px 14px 16px;display:flex;flex-direction:column;gap:10px}
+#app{overflow-x:clip;max-width:480px;margin:0 auto;min-height:100vh;min-height:100dvh;min-height:var(--vh,100dvh);padding:12px 14px 16px;display:flex;flex-direction:column;gap:10px}
 .gz svg{height:min(172px,23vh);width:auto}
 .rc{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-style:italic;font-weight:700;letter-spacing:1px;line-height:1.05}
 h1,h2,p{margin:0}
@@ -1419,7 +1419,7 @@ function intro(){var el=$("intro");if(!el)return;var seen=0;try{seen=sessionStor
   var calm=window.matchMedia&&window.matchMedia("(prefers-reduced-motion:reduce)").matches;
   if(!calm){setTimeout(function(){tone(1400,900,0.05,"square",0.025);},600);setTimeout(function(){tone(1500,1000,0.05,"square",0.025);},1000);setTimeout(function(){tone(180,620,0.55,"triangle",0.05);},1090);}
   setTimeout(end,calm?1400:4000);}
-var BUILD="51";
+var BUILD="52";
 load();contentBoot();rpLoad();home();intro();setTimeout(contentSync,1500);setTimeout(cloudCheck,2500);setTimeout(weekPrize,5000);setTimeout(nnSync,7000);setTimeout(trBoot,4000);
 try{if(window.PPNative&&PPNative.booted&&$("app")&&$("app").innerHTML.length>50)PPNative.booted();}catch(e){}
 document.addEventListener("visibilitychange",function(){if(document.hidden)cloudSave(false);else if(!G&&Date.now()-(NET.ckAt||0)>600000){NET.ckAt=Date.now();cloudCheck();}});
